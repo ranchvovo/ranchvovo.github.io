@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ranch VoVo — 3D Barn Views · Tract 27 | Bowie, TX</title>
+<meta name="description" content="Turn the Ranch VoVo barn around in 3D.">
+<link rel="icon" type="image/svg+xml" href="brand/logo.svg">
+<meta property="og:title" content="Ranch VoVo — 3D Barn Views · Tract 27 | Bowie, TX">
+<meta property="og:description" content="Turn the Ranch VoVo barn around in 3D.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ranchvovo.github.io/barn_3d.html">
+<meta property="og:image" content="https://ranchvovo.github.io/photos/web/barn_and_well_house.jpg">
+<meta name="twitter:card" content="summary_large_image">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #1a0e00;
+      font-family: Georgia, serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 16px 60px;
+      color: #ede0cc;
+      gap: 16px;
+    }
+    h1 { color: #c8923a; letter-spacing: 4px; font-size: 2rem; text-align: center; }
+    .sub { color: #9a7050; font-size: 1rem; letter-spacing: 2px; text-align: center; }
+    .info-row {
+      display: flex; gap: 28px; flex-wrap: wrap; justify-content: center;
+      font-size: 0.88rem; color: #b09070;
+      border-top: 1px solid #5a3a1a; border-bottom: 1px solid #5a3a1a;
+      padding: 10px 20px; width: 100%; text-align: center;
+    }
+    .info-row b { color: #d4a843; }
+    .hint { font-size: 0.8rem; color: #8a7060; font-style: italic; text-align: center; }
+    .views-wrap { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+    .barn-card {
+      background: #f8f3ea;
+      border: 3px solid #8B6914;
+      border-radius: 3px;
+      padding: 14px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .barn-card-title { font-size: 1.15rem; font-weight: bold; color: #4a2e08; letter-spacing: 2px; }
+    .barn-card-dims  { font-size: 0.88rem; color: #6a4a20; }
+    .barn-card-note  { font-size: 0.78rem; color: #9a7a50; font-style: italic; }
+    canvas { display: block; border: 1px solid #c8b888; border-radius: 2px; cursor: grab; }
+    canvas:active { cursor: grabbing; }
+    .nav-link {
+      color: #c8923a; text-decoration: none;
+      font-size: 0.9rem; letter-spacing: 1px;
+      border: 1px solid #8B6914; padding: 7px 18px; border-radius: 3px;
+    }
+    .nav-link:hover { background: rgba(200,146,58,0.2); }
+    .spec-table { border-collapse: collapse; font-size: 0.85rem; color: #4a2e08; width: 100%; }
+    .spec-table td { padding: 3px 10px; border-bottom: 1px solid #d4c4a0; }
+    .spec-table td:first-child { font-weight: bold; color: #6a4a20; }
+    .enc-row  td { background: #eaecde; }
+    .open-row td { background: #ddeae8; }
+    .views-wrap, .barn-card { max-width: 100%; }
+    canvas { max-width: 100%; height: auto; touch-action: pan-y; }
+    @media (max-width: 800px) {
+      body { padding-left: 12px; padding-right: 12px; }
+      h1 { font-size: 1.5rem; letter-spacing: 2px; }
+      .sub { font-size: 0.85rem; letter-spacing: 1px; }
+      .info-row { gap: 6px 24px; padding: 10px 0; }
+      .barn-card { padding: 8px; }
+      .barn-card-title { font-size: 1rem; letter-spacing: 1px; text-align: center; }
+      .barn-card-dims, .barn-card-note { text-align: center; }
+      .spec-table td { padding: 5px 6px; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>RANCH VoVo — TRACT 27</h1>
+  <p class="sub">SHOP / BARN — 3D BUILDING VIEW — ONE ROOF · 45 × 60</p>
+
+  <div class="info-row">
+    <div>Owner: <b>Family Pavesi</b></div>
+    <div>Contractor: <b>Brandon Hoffman</b> · Bowie, TX</div>
+    <div>Phone: <b>(940) 255-2562</b></div>
+    <div>Tract 27 · <b>10.01 Acres</b> · Bowie, TX</div>
+  </div>
+
+  <p class="hint">Drag the barn to turn it · Enclosed shop LEFT · open side RIGHT · covered front full width · Rocking chairs by the front door</p>
+
+  <div class="views-wrap">
+    <div class="barn-card">
+      <div class="barn-card-title">SHOP / BARN — 45 × 60, ONE ROOF</div>
+      <div class="barn-card-dims">45' Wide × 60' Deep · 12' Walls · Single Gable Roof</div>
+      <canvas id="c1" width="560" height="400"></canvas>
+      <table class="spec-table">
+        <tr class="enc-row"><td>Enclosed Shop (30×40)</td><td>1,200 sq ft — entry door on the front · 12' overhead door on the covered side · 4 windows, one per wall</td></tr>
+        <tr class="open-row"><td>Open Side Cover (15×40)</td><td>600 sq ft — right (east) side · tractor parking · posts only</td></tr>
+        <tr class="open-row"><td>Covered Front (45×20)</td><td>900 sq ft — full-width open covered entry</td></tr>
+        <tr><td>Total Footprint</td><td>45' × 60' — one piece · single ridge</td></tr>
+        <tr><td>Wall Height</td><td>12 ft</td></tr>
+        <tr><td>Ridge Height</td><td>≈ 18.6 ft (3.5 : 12 pitch)</td></tr>
+      </table>
+      <div class="barn-card-note">The front faces south, toward the road. The overhead door opens to the covered side.</div>
+    </div>
+  </div>
+
+  <a class="nav-link" href="barn_floor_plan.html">← Floor Plan (45×60, one roof)</a>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    /*
+     * Building layout (top-down, street = SOUTH = top; +z is south):
+     *
+     *  ┌──────────────────────────────────────────────┐  z_front +30  STREET
+     *  │           FRONT CARPORT  45' × 20'           │
+     *  │         (open — posts · metal roof)          │
+     *  ├───────────────────────────┬──────────────────┤  z_n_enc +10
+     *  │   ENCLOSED SHOP  30×40   │  OPEN STRIP 15×40│
+     *  │   (LEFT / west side)     │  (RIGHT / east)  │
+     *  │   4 walls · doors        │   posts only      │
+     *  └───────────────────────────┴──────────────────┘  z_back  -30
+     *  x_left -22.5            x_div +7.5    x_right +22.5
+     *
+     *  Single gable ridge runs N-S at x = 0 for full 60' length.
+     *  Entry door and a window on the front wall (z_n_enc). Overhead door and a
+     *  window on the wall facing the open strip (x_div). One window on each wall.
+     *  Older comments below that say "north" for the front mean the street side.
+     */
+    function makeBarn(canvasId, W_enc, W_open, L_enc, L_front, H) {
+      var canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+
+      /* ── Renderer ──────────────────────────────────────────── */
+      var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      /* ── Scene ─────────────────────────────────────────────── */
+      var scene = new THREE.Scene();
+      var SKY = 0x7dc8e2;
+      scene.background = new THREE.Color(SKY);
+      scene.fog = new THREE.Fog(SKY, 120, 520);
+
+      /* ── Layout constants ──────────────────────────────────── */
+      var W_total = W_enc + W_open;          // 45
+      var L_total = L_enc + L_front;         // 60
+
+      // Enclosed section occupies the LEFT / WEST side
+      // Open strip occupies the RIGHT / EAST side
+      var x_left  = -W_total / 2;            // -22.5  west edge  (enclosed exterior)
+      var x_right =  W_total / 2;            // +22.5  east edge  (open strip exterior / posts)
+      var x_div   =  x_right - W_open;       //  +7.5  shared wall (enclosed E / open strip W)
+      var enc_cx  = (x_left + x_div) / 2;   //  -7.5  enclosed X centre
+      var open_cx = (x_div  + x_right) / 2; // +15.0  open strip X centre
+
+      // Z extents  (north = front = street = +z)
+      var z_front = L_total / 2;            // +30  street face
+      var z_back  = -L_total / 2;           // -30  rear face
+      var z_n_enc = z_front - L_front;      // +10  enclosed north wall / carport south wall
+      var enc_cz  = (z_n_enc + z_back) / 2; // -10  Z centre of enclosed section
+
+      var ridgeH   = (W_total / 2) * (3.5 / 12);  // ≈ 6.56
+      var slopeLen = Math.sqrt((W_total/2)*(W_total/2) + ridgeH*ridgeH);
+      var slopeAng = Math.atan2(ridgeH, W_total / 2);
+      var OVH      = 1.0;
+
+      /* ── Camera ────────────────────────────────────────────── */
+      var aspect   = canvas.width / canvas.height;
+      var camera   = new THREE.PerspectiveCamera(36, aspect, 0.5, 700);
+      var CAM_DIST = L_total * 1.75;
+      var CAM_Y    = H * 1.05;
+      // Look toward enclosed section (slightly left/west of centre)
+      var lookAt   = new THREE.Vector3(enc_cx * 0.3, H * 0.42, enc_cz * 0.2);
+      // Start from the front-right corner: entry door and overhead door both visible
+      var rotAngle = 0.95;
+      var camR     = CAM_DIST;
+
+      function updateCamera() {
+        camera.position.set(Math.sin(rotAngle) * camR, CAM_Y, Math.cos(rotAngle) * camR);
+        camera.lookAt(lookAt);
+      }
+      updateCamera();
+
+      /* ── Lights ────────────────────────────────────────────── */
+      scene.add(new THREE.AmbientLight(0xfff4e0, 0.60));
+
+      var sun = new THREE.DirectionalLight(0xfff8e0, 1.15);
+      sun.position.set(60, 90, 70);   // sun from north-west → lights door wall nicely
+      sun.castShadow = true;
+      sun.shadow.mapSize.width  = 1024;
+      sun.shadow.mapSize.height = 1024;
+      sun.shadow.camera.left   = -200;
+      sun.shadow.camera.right  =  200;
+      sun.shadow.camera.top    =  200;
+      sun.shadow.camera.bottom = -200;
+      sun.shadow.camera.near   = 1;
+      sun.shadow.camera.far    = 600;
+      sun.shadow.camera.updateProjectionMatrix();
+      scene.add(sun);
+
+      var fill = new THREE.DirectionalLight(0xcce4ff, 0.40);
+      fill.position.set(60, 40, -40);
+      scene.add(fill);
+
+      /* ── Materials ─────────────────────────────────────────── */
+      var wallMat  = new THREE.MeshPhongMaterial({ color: 0x96acb8, shininess: 42 });
+      var gableMat = new THREE.MeshPhongMaterial({ color: 0x96acb8, shininess: 42, side: THREE.DoubleSide });
+      var roofMat  = new THREE.MeshPhongMaterial({ color: 0x546474, shininess: 78, specular: 0x182232 });
+      var trimMat  = new THREE.MeshPhongMaterial({ color: 0xf0f0ee, shininess: 18 });
+      var doorMat  = new THREE.MeshPhongMaterial({ color: 0xe4e4e2, shininess: 28 });
+      var ribMat   = new THREE.MeshPhongMaterial({ color: 0xb6c4cc, shininess: 8 });
+      var concMat  = new THREE.MeshPhongMaterial({ color: 0xcdcbbc, shininess: 3 });
+      var grassMat = new THREE.MeshPhongMaterial({ color: 0x4e6e2e });
+      var glassMat = new THREE.MeshPhongMaterial({
+        color: 0x72b8d4, shininess: 120, specular: 0xffffff,
+        transparent: true, opacity: 0.52
+      });
+      var seamMat  = new THREE.MeshPhongMaterial({ color: 0x424e5c, shininess: 12 });
+      var postMat  = new THREE.MeshPhongMaterial({ color: 0x788f9a, shininess: 35 });
+
+      /* ── Box helper ────────────────────────────────────────── */
+      function box(w, h, d, x, y, z, mat, cast, recv) {
+        if (cast === undefined) cast = true;
+        if (recv === undefined) recv = true;
+        var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+        m.position.set(x, y, z);
+        m.castShadow    = cast;
+        m.receiveShadow = recv;
+        scene.add(m);
+        return m;
+      }
+
+      /* ════════════════════════════════════════════════════════
+         GROUND & SLAB
+      ════════════════════════════════════════════════════════ */
+      var gnd = new THREE.Mesh(new THREE.PlaneGeometry(700, 700), grassMat);
+      gnd.rotation.x = -Math.PI / 2;
+      gnd.position.y = -0.36;
+      gnd.receiveShadow = true;
+      scene.add(gnd);
+
+      // Concrete slab — exact footprint: 45' wide × 60' deep
+      // Covers: enclosed 30×40 + front carport 45×20 + lean-to 15×40
+      box(W_total, 0.35, L_total, 0, -0.175, 0, concMat, false, true);
+
+      /* ════════════════════════════════════════════════════════
+         ENCLOSED SECTION — walls
+         LEFT / WEST side: x_left (-22.5) to x_div (+7.5)
+         North face z_n_enc (+10) = DOOR WALL facing carport
+         South/rear covered by full-width rear wall (below)
+         West exterior wall: x = x_left
+         East / shared wall: x = x_div (faces open strip)
+      ════════════════════════════════════════════════════════ */
+      box(W_enc, H, 0.28, enc_cx,  H/2, z_n_enc, wallMat);  // north / door wall
+      box(0.28,  H, L_enc, x_left, H/2, enc_cz,  wallMat);  // west exterior wall
+      box(0.28,  H, L_enc, x_div,  H/2, enc_cz,  wallMat);  // east wall (encloses the 30×40)
+
+      // Vertical siding ribs every 1 ft, like the real metal panels
+      for (var rx = x_left + 1; rx < x_div - 0.5; rx += 1) {
+        box(0.12, H, 0.20, rx, H/2, z_n_enc + 0.10, ribMat, false, false);  // front
+        box(0.12, H, 0.20, rx, H/2, z_back  - 0.10, ribMat, false, false);  // rear
+      }
+      for (var rz = z_back + 1; rz < z_n_enc - 0.5; rz += 1) {
+        box(0.20, H, 0.12, x_left - 0.10, H/2, rz, ribMat, false, false);   // west
+        box(0.20, H, 0.12, x_div  + 0.10, H/2, rz, ribMat, false, false);   // covered side
+      }
+
+      /* ════════════════════════════════════════════════════════
+         REAR WALL — enclosed 30' section only
+         Lean-to has no rear wall (open at back)
+      ════════════════════════════════════════════════════════ */
+      box(W_enc, H, 0.28, enc_cx, H/2, z_back, wallMat);
+
+      /* ════════════════════════════════════════════════════════
+         GABLE ENDS
+         Front (z_front): full 45' — carport spans full width
+         Rear  (z_back):  full 45' — closes roof at back
+      ════════════════════════════════════════════════════════ */
+      var gShapeFront = new THREE.Shape([
+        new THREE.Vector2(x_left,  0),
+        new THREE.Vector2(x_right, 0),
+        new THREE.Vector2(0,       ridgeH)
+      ]);
+      var gGeomFront = new THREE.ExtrudeGeometry(gShapeFront, { depth: 0.34, bevelEnabled: false });
+      gGeomFront.translate(0, 0, -0.17);
+      var gFront = new THREE.Mesh(gGeomFront, gableMat);
+      gFront.position.set(0, H, z_front);
+      gFront.castShadow = true;
+      scene.add(gFront);
+
+      var gShapeBack = new THREE.Shape([
+        new THREE.Vector2(x_left,  0),
+        new THREE.Vector2(x_right, 0),
+        new THREE.Vector2(0,       ridgeH)
+      ]);
+      var gGeomBack = new THREE.ExtrudeGeometry(gShapeBack, { depth: 0.34, bevelEnabled: false });
+      gGeomBack.translate(0, 0, -0.17);
+      var gBack = new THREE.Mesh(gGeomBack, gableMat);
+      gBack.position.set(0, H, z_back);
+      gBack.castShadow = true;
+      scene.add(gBack);
+
+      // Vertical ribs on both gable ends, same 1 ft spacing as the walls
+      for (var gx = x_left + 1; gx < x_right - 0.5; gx += 1) {
+        var gh = ridgeH * (1 - Math.abs(gx) / (W_total / 2)) - 0.1;
+        if (gh < 0.2) continue;
+        box(0.12, gh, 0.12, gx, H + gh/2, z_front + 0.17, ribMat, false, false);
+        box(0.12, gh, 0.12, gx, H + gh/2, z_back  - 0.17, ribMat, false, false);
+      }
+
+      /* ════════════════════════════════════════════════════════
+         ROOF PANELS — single gable, 45' wide × 60' long
+      ════════════════════════════════════════════════════════ */
+      var rLen  = L_total + OVH * 2;
+      var rPanW = slopeLen + OVH * 0.7;
+
+      var lRoof = box(rPanW, 0.22, rLen, -W_total/4, H + ridgeH/2, 0, roofMat, true, false);
+      lRoof.rotation.z = slopeAng;
+      var rRoof = box(rPanW, 0.22, rLen,  W_total/4, H + ridgeH/2, 0, roofMat, true, false);
+      rRoof.rotation.z = -slopeAng;
+
+      // Standing seams every 2 ft along the ridge direction
+      var seamGeom = new THREE.BoxGeometry(rPanW + 0.06, 0.09, 0.14);
+      for (var sz = -Math.floor(L_total/2); sz <= Math.floor(L_total/2); sz += 2) {
+        var sl = new THREE.Mesh(seamGeom, seamMat);
+        sl.rotation.z = slopeAng;
+        sl.position.set(-W_total/4, H + ridgeH/2 + 0.13, sz);
+        scene.add(sl);
+        var sr = new THREE.Mesh(seamGeom, seamMat);
+        sr.rotation.z = -slopeAng;
+        sr.position.set(W_total/4, H + ridgeH/2 + 0.13, sz);
+        scene.add(sr);
+      }
+
+      // Ridge cap
+      box(0.55, 0.36, rLen, 0, H + ridgeH + 0.16, 0, trimMat, false, false);
+
+      /* ════════════════════════════════════════════════════════
+         TRIM — enclosed section
+      ════════════════════════════════════════════════════════ */
+      // Base trim on all 3 enclosed walls
+      box(W_enc + 0.60, 0.5, 0.26, enc_cx,         0.25, z_n_enc + 0.13, trimMat, false, false); // north
+      box(0.26, 0.5, L_enc + 0.60, x_left - 0.13,  0.25, enc_cz,         trimMat, false, false); // west
+      box(0.26, 0.5, L_enc + 0.60, x_div  + 0.13,  0.25, enc_cz,         trimMat, false, false); // east
+      // Rear base trim — enclosed section only
+      box(W_enc + 0.60, 0.5, 0.26, enc_cx, 0.25, z_back - 0.13, trimMat, false, false);
+
+      // Corner trim — enclosed section corners only
+      [[x_left, z_n_enc], [x_div, z_n_enc],
+       [x_left, z_back],  [x_div, z_back]].forEach(function (p) {
+        box(0.32, H, 0.32, p[0], H/2, p[1], trimMat, false, false);
+      });
+
+      // Eave trim along west and east walls of enclosed section
+      box(0.28, 0.28, L_enc + 0.60, x_left, H + 0.13, enc_cz, trimMat, false, false);
+      box(0.28, 0.28, L_enc + 0.60, x_div,  H + 0.13, enc_cz, trimMat, false, false);
+
+      // Rake trim — both gable ends (front and rear)
+      var rakeGeom = new THREE.BoxGeometry(slopeLen + 0.4, 0.26, 0.20);
+      [z_back, z_front].forEach(function (zb) {
+        [zb + 0.13, zb - 0.13].forEach(function (zo) {
+          var rkR = new THREE.Mesh(rakeGeom, trimMat);
+          rkR.rotation.z = -slopeAng;
+          rkR.position.set(W_total/4, H + ridgeH/2, zo);
+          scene.add(rkR);
+          var rkL = new THREE.Mesh(rakeGeom, trimMat);
+          rkL.rotation.z = slopeAng;
+          rkL.position.set(-W_total/4, H + ridgeH/2, zo);
+          scene.add(rkL);
+        });
+      });
+
+      /* ════════════════════════════════════════════════════════
+         DOORS & WINDOWS (positions estimated from the May 2026 photos)
+      ════════════════════════════════════════════════════════ */
+      // Opening on a wall parallel to X (front/back). dir = outward z direction
+      function openX(w, h, cx, y, z, dir, mat) {
+        var o = z + dir * 0.16;
+        box(w, h, 0.14, cx, y, o, mat, false, false);
+        [-1, 1].forEach(function (k) {
+          box(0.18, h + 0.36, 0.24, cx + k * (w/2 + 0.09), y, o, trimMat, false, false);
+          box(w + 0.36, 0.18, 0.24, cx, y + k * (h/2 + 0.09), o, trimMat, false, false);
+        });
+      }
+      // Opening on a wall parallel to Z (sides). dir = outward x direction
+      function openZ(w, h, x, y, cz, dir, mat) {
+        var o = x + dir * 0.16;
+        box(0.14, h, w, o, y, cz, mat, false, false);
+        [-1, 1].forEach(function (k) {
+          box(0.24, h + 0.36, 0.18, o, y, cz + k * (w/2 + 0.09), trimMat, false, false);
+          box(0.24, 0.18, w + 0.36, o, y + k * (h/2 + 0.09), cz, trimMat, false, false);
+        });
+      }
+      var WY = 5.5;                                             // window centre height
+      openX(3, 7, x_left + 16.8, 3.5, z_n_enc,  1, doorMat);    // entry door, front
+      openX(3, 3, x_left + 23.6, WY,  z_n_enc,  1, glassMat);   // front window
+      openX(3, 3, x_div - 7,     WY,  z_back,  -1, glassMat);   // back window
+      openZ(3, 3, x_left, WY, z_n_enc - 12,    -1, glassMat);   // west window
+      openZ(3, 3, x_div,  WY, z_n_enc - 10.5,   1, glassMat);   // covered-side window
+      var DW = 12, DH = 10.5, door_cz = z_back + 10;            // overhead door, covered side
+      openZ(DW, DH, x_div, DH/2, door_cz, 1, doorMat);
+      for (var di = 1; di <= 5; di++) {
+        box(0.20, 0.09, DW - 0.2, x_div + 0.24, (DH/6)*di, door_cz, ribMat, false, false);
+      }
+
+      /* ════════════════════════════════════════════════════════
+         OPEN SIDE STRIP — 15' × 40', RIGHT / EAST of enclosed
+         Posts at x_right (+22.5). Open on east face. No exterior walls.
+      ════════════════════════════════════════════════════════ */
+      [z_n_enc, enc_cz, z_back].forEach(function (pz) {
+        box(0.50, H, 0.50, x_right, H/2, pz, postMat, true, false);
+        box(0.90, 0.15, 0.90, x_right, 0.07, pz, trimMat, false, false);
+      });
+
+      // Eave beam along east edge of open strip
+      box(0.50, 0.55, L_enc + 0.40, x_right, H + 0.27, enc_cz, trimMat, false, false);
+
+      // Header beam at north end of open strip
+      box(W_open + 0.30, 0.50, 0.40, open_cx, H + 0.25, z_n_enc, trimMat, false, false);
+
+      // Base trim and eave trim along east edge
+      box(0.26, 0.50, L_enc + 0.60, x_right + 0.13, 0.25, enc_cz, trimMat, false, false);
+      box(0.28, 0.28, L_enc + 0.60, x_right, H + 0.13, enc_cz, trimMat, false, false);
+
+      /* ════════════════════════════════════════════════════════
+         FRONT CARPORT — 45' × 20', full-width open covered entry
+         Posts at z_front (street face): west, centre, east
+         Posts at z_n_enc (south corners): west (x_left) and east (x_right already added above)
+         No walls — open north, east, and west faces
+      ════════════════════════════════════════════════════════ */
+      // Street-face posts
+      [x_left, 0, x_right].forEach(function (px) {
+        box(0.50, H, 0.50, px, H/2, z_front, postMat, true, false);
+        box(0.90, 0.15, 0.90, px, 0.07, z_front, trimMat, false, false);
+      });
+
+      // SW carport corner post at z_n_enc (NW corner of enclosed north wall)
+      box(0.50, H, 0.50, x_left, H/2, z_n_enc, postMat, true, false);
+
+      // Eave beam along street face (full width)
+      box(W_total + 0.40, 0.55, 0.50, 0, H + 0.27, z_front, trimMat, false, false);
+
+      // Eave beams along east and west sides of carport
+      var cpt_cz = (z_front + z_n_enc) / 2;  // +20
+      box(0.50, 0.55, L_front + 0.40, x_left,  H + 0.27, cpt_cz, trimMat, false, false);
+      box(0.50, 0.55, L_front + 0.40, x_right, H + 0.27, cpt_cz, trimMat, false, false);
+
+      // Header beam at south face of carport (z_n_enc, full 45' width)
+      box(W_total + 0.30, 0.50, 0.40, 0, H + 0.25, z_n_enc, trimMat, false, false);
+
+      // Base trim and corner trim at street face
+      box(W_total + 0.60, 0.50, 0.26, 0, 0.25, z_front + 0.13, trimMat, false, false);
+      box(0.32, H, 0.32, x_left,  H/2, z_front, trimMat, false, false);
+      box(0.32, H, 0.32, x_right, H/2, z_front, trimMat, false, false);
+
+      /* ════════════════════════════════════════════════════════
+         ROCKING CHAIRS — on the front porch, left of the entry door
+      ════════════════════════════════════════════════════════ */
+      var woodMat = new THREE.MeshPhongMaterial({ color: 0x8a4b22, shininess: 22 });
+      var chairs = [];
+      function rockingChair(cx, cz, turn, phase) {
+        var R = 5;                                  // rocker radius; pivot is R above the floor
+        var pivot = new THREE.Group();
+        pivot.position.set(cx, R, cz);
+        pivot.rotation.order = 'YXZ';
+        pivot.rotation.y = turn;
+        function part(w, h, d, x, y, z, tilt) {     // y is measured from the floor, +z is the chair's front
+          var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), woodMat);
+          m.position.set(x, y - R, z);
+          if (tilt) m.rotation.x = tilt;
+          m.castShadow = true;
+          pivot.add(m);
+        }
+        [-1, 1].forEach(function (k) {
+          var arc = new THREE.Mesh(new THREE.TorusGeometry(R - 0.08, 0.09, 6, 20, 0.72), woodMat);
+          arc.rotation.set(0, Math.PI / 2, 0);
+          arc.geometry.rotateZ(-Math.PI / 2 - 0.36); // centre the arc on the lowest point
+          arc.position.x = k * 0.95;
+          arc.castShadow = true;
+          pivot.add(arc);
+          part(0.15, 1.40, 0.15, k * 0.95, 0.85,  0.85);        // front leg
+          part(0.15, 1.40, 0.15, k * 0.95, 0.85, -0.75);        // back leg
+          part(0.13, 0.75, 0.13, k * 0.95, 1.90,  0.75);        // arm post
+          part(0.28, 0.10, 1.90, k * 0.98, 2.30,  0.02);        // arm
+          part(0.15, 2.70, 0.15, k * 0.88, 2.80, -1.08, -0.22); // back post
+        });
+        part(2.0, 0.13, 1.85, 0, 1.52, 0.05);                   // seat
+        for (var sx = -0.6; sx <= 0.61; sx += 0.3) {
+          part(0.16, 2.30, 0.07, sx, 2.75, -1.07, -0.22);       // back slats
+        }
+        part(1.95, 0.34, 0.12, 0, 4.02, -1.36, -0.22);          // top rail
+        scene.add(pivot);
+        chairs.push({ g: pivot, phase: phase });
+      }
+      rockingChair(x_left + 12.6, z_n_enc + 3.4,  0.12, 0);
+      rockingChair(x_left +  8.4, z_n_enc + 3.4, -0.02, 1.7);
+      var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ════════════════════════════════════════════════════════
+         DRAG-ONLY ROTATION
+      ════════════════════════════════════════════════════════ */
+      var dragging = false, lastMX = 0;
+      var dirty    = true;
+
+      canvas.addEventListener('mousedown', function (e) {
+        dragging = true; lastMX = e.clientX;
+      });
+      document.addEventListener('mousemove', function (e) {
+        if (!dragging) return;
+        rotAngle += (e.clientX - lastMX) * 0.007;
+        lastMX = e.clientX;
+        dirty = true;
+      });
+      document.addEventListener('mouseup', function () { dragging = false; });
+
+      canvas.addEventListener('touchstart', function (e) {
+        dragging = true; lastMX = e.touches[0].clientX;
+      }, { passive: true });
+      canvas.addEventListener('touchmove', function (e) {
+        if (!dragging) return;
+        rotAngle += (e.touches[0].clientX - lastMX) * 0.007;
+        lastMX = e.touches[0].clientX;
+        dirty = true;
+      }, { passive: true });
+      canvas.addEventListener('touchend', function () { dragging = false; });
+
+      (function loop(t) {
+        requestAnimationFrame(loop);
+        if (!still) {
+          chairs.forEach(function (c) {
+            c.g.rotation.x = 0.09 * Math.sin((t || 0) / 1000 * 2.2 + c.phase);
+          });
+          dirty = true;
+        }
+        if (!dirty) return;
+        updateCamera();
+        renderer.render(scene, camera);
+        dirty = false;
+      })();
+    }
+
+    // W_enc=30, W_open=15, L_enc=40, L_front=20, H=12
+    makeBarn('c1', 30, 15, 40, 20, 12);
+
+  })();
+  </script>
+
+  <a href="index.html" class="nav-link">Back to Ranch VoVo</a>
+
+</body>
+</html>

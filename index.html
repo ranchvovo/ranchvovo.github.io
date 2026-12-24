@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ranch VoVo · Bowie, Texas</title>
+<meta name="description" content="A family ranch near Bowie, Texas: photos and videos from open land to a finished barn.">
+<link rel="icon" type="image/svg+xml" href="brand/logo.svg">
+<meta property="og:title" content="Ranch VoVo · Bowie, Texas">
+<meta property="og:description" content="A family ranch near Bowie, Texas: photos and videos from open land to a finished barn.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ranchvovo.github.io/">
+<meta property="og:image" content="https://ranchvovo.github.io/photos/web/barn_and_well_house.jpg">
+<meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bowie-red:      #8B2500;
+      --prairie-gold:   #C4862A;
+      --leather-brown:  #2C1A08;
+      --bone-white:     #E8D5A3;
+      --texas-clay:     #B5462C;
+      --big-sky-blue:   #1B3D6E;
+      --cedar-sage:     #4A6741;
+      --fresh-concrete: #9A9280;
+      --dark-bg:        #1a0e00;
+      --parchment:      #F5EDD5;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Open Sans', Arial, sans-serif;
+      color: var(--leather-brown);
+      background: var(--dark-bg);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(26,14,0,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(196,134,42,0.25);
+      padding: 0 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 62px;
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none;
+    }
+    .nav-brand svg { width: 42px; height: 42px; }
+    .nav-brand-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-weight: 700;
+      color: var(--prairie-gold); letter-spacing: 2px;
+    }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: var(--bone-white); text-decoration: none;
+      font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase;
+      opacity: 0.75; transition: opacity 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--prairie-gold); }
+
+    .nav-toggle {
+      display: none; background: none; color: var(--bone-white);
+      border: 1px solid var(--prairie-gold); min-height: 44px; padding: 0 18px;
+      font: 600 0.9rem 'Open Sans', sans-serif; cursor: pointer;
+    }
+    @media (max-width: 1599px) {
+      .nav-toggle { display: block; }
+      .nav-links {
+        display: none; position: absolute; top: 62px; left: 0; right: 0;
+        flex-direction: column; gap: 0; padding: 8px 0 16px;
+        max-height: calc(100vh - 62px); overflow-y: auto;
+        background: var(--dark-bg); border-bottom: 1px solid var(--prairie-gold);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { display: block; padding: 13px 24px; font-size: 0.95rem; opacity: 1; }
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 50% 35%, rgba(139,37,0,0.18) 0%, transparent 65%), var(--dark-bg);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 80px 24px 64px; position: relative;
+    }
+    .hero-logo {
+      width: 250px; height: 250px; margin-bottom: 36px;
+      filter: drop-shadow(0 8px 40px rgba(196,134,42,0.4));
+      animation: fadeInDown 0.9s ease both;
+    }
+    .hero-vovo {
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: 1rem; letter-spacing: 7px; text-transform: uppercase;
+      color: var(--prairie-gold); margin-bottom: 8px;
+      animation: fadeUp 0.9s 0.2s ease both;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif; font-weight: 900;
+      font-size: clamp(2.4rem, 6vw, 4.2rem); color: var(--bone-white);
+      letter-spacing: 4px; line-height: 1.1; margin-bottom: 8px;
+      animation: fadeUp 0.9s 0.35s ease both;
+    }
+    .hero-sub {
+      font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--fresh-concrete); margin-bottom: 32px;
+      animation: fadeUp 0.9s 0.45s ease both;
+    }
+    .hero-divider {
+      width: 120px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--prairie-gold), transparent);
+      margin: 0 auto 32px; animation: fadeUp 0.9s 0.55s ease both;
+    }
+    .hero-tagline {
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: clamp(1.1rem, 3vw, 1.7rem); color: var(--prairie-gold);
+      letter-spacing: 3px; margin-bottom: 18px;
+      animation: fadeUp 0.9s 0.65s ease both;
+    }
+    .hero-loc {
+      font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase;
+      color: rgba(232,213,163,0.5); margin-bottom: 52px;
+      animation: fadeUp 0.9s 0.75s ease both;
+    }
+    .hero-cta {
+      display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+      animation: fadeUp 0.9s 0.9s ease both;
+    }
+    .btn {
+      padding: 14px 30px; font-size: 0.72rem; letter-spacing: 3px;
+      text-transform: uppercase; text-decoration: none; cursor: pointer;
+      transition: all 0.2s; font-family: 'Open Sans', sans-serif;
+    }
+    .btn-red  { background: var(--bowie-red);  color: var(--bone-white); border: 2px solid var(--bowie-red); }
+    .btn-red:hover { background: var(--texas-clay); border-color: var(--texas-clay); transform: translateY(-2px); }
+    .btn-gold { background: transparent; color: var(--prairie-gold); border: 2px solid var(--prairie-gold); }
+    .btn-gold:hover { background: var(--prairie-gold); color: var(--leather-brown); transform: translateY(-2px); }
+
+    .scroll-hint {
+      position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+      color: rgba(232,213,163,0.35); font-size: 0.65rem; letter-spacing: 3px;
+      text-transform: uppercase; display: flex; flex-direction: column; align-items: center; gap: 8px;
+      animation: fadeUp 1s 1.4s ease both;
+    }
+    .scroll-hint::after {
+      content: ''; width: 1px; height: 40px;
+      background: linear-gradient(180deg, rgba(196,134,42,0.5), transparent);
+    }
+
+    /* ── SHARED SECTION STYLES ── */
+    section { overflow: hidden; }
+    .s-label {
+      display: block; font-size: 0.68rem; letter-spacing: 5px; text-transform: uppercase;
+      color: var(--prairie-gold); margin-bottom: 14px;
+    }
+    .s-heading {
+      font-family: 'Playfair Display', serif; font-weight: 700;
+      font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.2; margin-bottom: 20px;
+    }
+    .s-rule { width: 70px; height: 2px; background: var(--prairie-gold); margin-bottom: 36px; }
+    .s-rule.center { margin-left: auto; margin-right: auto; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--parchment); padding: 108px 40px; }
+    .about-inner { max-width: 1100px; margin: 0 auto; }
+
+    .stats-row {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; margin-bottom: 64px;
+    }
+    .stat {
+      background: var(--bone-white); border: 1px solid rgba(196,134,42,0.3);
+      padding: 28px 16px; text-align: center; position: relative;
+    }
+    .stat::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 3px; background: var(--prairie-gold);
+    }
+    .stat-val {
+      font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900;
+      color: var(--bowie-red); display: block; line-height: 1; margin-bottom: 6px;
+    }
+    .stat-lbl { font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase; color: var(--fresh-concrete); }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .about-text .s-heading { color: var(--leather-brown); }
+    .about-text p { font-size: 1rem; line-height: 1.85; color: #4a3020; margin-bottom: 18px; }
+    .hl { color: var(--bowie-red); font-weight: 600; }
+    .about-photo { border: 3px solid var(--prairie-gold); box-shadow: 8px 8px 0 rgba(196,134,42,0.18); }
+    .about-photo img { width: 100%; display: block; object-fit: cover; }
+
+    /* ── THE NAME ── */
+    #name { background: var(--bone-white); padding: 108px 40px; }
+    .name-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; }
+    .name-pics { display: grid; gap: 28px; }
+    #name img { width: 100%; display: block; }
+    #name figcaption { margin-top: 12px; font-size: 0.9rem; color: #5a3a20; }
+    #name .s-heading { color: var(--leather-brown); }
+    #name .s-label { color: var(--bowie-red); }
+    #name p { font-size: 1rem; line-height: 1.85; color: #4a3020; margin-bottom: 18px; }
+    #name p strong { color: var(--bowie-red); }
+    #name .say-it { font-family: 'Playfair Display', serif; font-style: italic; margin-bottom: 0; }
+
+    /* ── LAND GALLERY ── */
+    #land { background: var(--dark-bg); padding: 108px 40px; text-align: center; }
+    #land .s-heading { color: var(--bone-white); }
+    #land .intro { color: var(--fresh-concrete); font-size: 0.95rem; max-width: 600px; margin: 0 auto 52px; line-height: 1.75; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 210px;
+      gap: 5px; max-width: 1240px; margin: 0 auto;
+    }
+    .gi { overflow: hidden; position: relative; }
+    .gi.tall { grid-row: span 2; }
+    .gi.wide { grid-column: span 2; }
+    .gi img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.55s ease, filter 0.3s;
+      filter: brightness(0.85) saturate(1.1);
+    }
+    .gi:hover img { transform: scale(1.07); filter: brightness(1) saturate(1.25); }
+    .gi .cap {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(26,14,0,0.88));
+      color: var(--bone-white); font-size: 0.65rem; letter-spacing: 2.5px;
+      text-transform: uppercase; padding: 24px 12px 10px;
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .gi:hover .cap { opacity: 1; }
+
+    /* ── VALUES ── */
+    #values { background: var(--bone-white); padding: 108px 40px; text-align: center; }
+    #values .s-heading { color: var(--leather-brown); }
+    .values-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; max-width: 1100px; margin: 0 auto; }
+    .val {
+      background: var(--parchment); border: 1px solid rgba(196,134,42,0.22);
+      padding: 48px 28px 36px; position: relative; text-align: center;
+    }
+    .val-n {
+      position: absolute; top: 12px; right: 16px;
+      font-family: 'Playfair Display', serif; font-size: 3.2rem; font-weight: 900;
+      color: rgba(196,134,42,0.1); line-height: 1;
+    }
+    .val-icon { font-size: 2.4rem; display: block; margin-bottom: 18px; line-height: 1; }
+    .val h3 {
+      font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700;
+      color: var(--bowie-red); letter-spacing: 2px; margin-bottom: 14px;
+    }
+    .val p { font-size: 0.88rem; line-height: 1.75; color: #5a3a20; }
+
+    /* ── THE BUILD ── */
+    #build { background: var(--leather-brown); padding: 108px 40px; }
+    #build .s-label { color: var(--prairie-gold); }
+    #build .s-heading { color: var(--bone-white); }
+    .build-inner { max-width: 1100px; margin: 0 auto; }
+    .build-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 60px; align-items: start; }
+
+    .specs-table { width: 100%; border-collapse: collapse; margin-bottom: 28px; }
+    .specs-table tr { border-bottom: 1px solid rgba(196,134,42,0.18); }
+    .specs-table td { padding: 11px 8px; font-size: 0.88rem; color: var(--bone-white); vertical-align: top; }
+    .specs-table td:first-child {
+      color: var(--fresh-concrete); font-size: 0.68rem; letter-spacing: 2px;
+      text-transform: uppercase; width: 42%; padding-top: 13px;
+    }
+    .specs-table td strong { color: var(--prairie-gold); }
+
+    .cost-note { font-size: 0.7rem; color: var(--fresh-concrete); margin-top: 10px; font-style: italic; }
+
+    .contractor {
+      margin-top: 28px; background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(196,134,42,0.28);
+      padding: 26px 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    }
+    .contractor h4 { font-family: 'Playfair Display', serif; font-size: 0.9rem; color: var(--prairie-gold); margin-bottom: 8px; }
+    .contractor p { font-size: 0.83rem; color: var(--bone-white); line-height: 1.7; }
+    .contractor a { color: var(--prairie-gold); text-decoration: none; }
+    .build-links { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* ── CONSTRUCTION ── */
+    #construction { background: #0d0700; padding: 108px 40px; text-align: center; }
+    #construction .s-heading { color: var(--bone-white); }
+    #construction .intro { color: var(--fresh-concrete); max-width: 600px; margin: 0 auto 52px; font-size: 0.95rem; line-height: 1.75; }
+    .story { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; max-width: 1100px; margin: 0 auto; text-align: left; }
+    .story figure { overflow: hidden; }
+    .story img, .story video { width: 100%; height: 280px; object-fit: cover; display: block; }
+    .story figcaption { padding: 14px 2px 0; color: var(--bone-white); font-size: 0.9rem; line-height: 1.6; }
+    .story time { display: block; font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--prairie-gold); margin-bottom: 2px; }
+
+    /* ── HERB FIELD ── */
+    #herbs { background: #1f2a17; padding: 108px 40px; text-align: center; }
+    #herbs .s-heading { color: var(--bone-white); }
+    #herbs .intro { color: #d8d3bd; max-width: 640px; margin: 0 auto 52px; font-size: 0.95rem; line-height: 1.75; }
+    #herbs .story { margin-bottom: 64px; }
+    .herb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; max-width: 1100px; margin: 0 auto 56px; text-align: left; }
+    .herb-grid div { background: var(--bone-white); padding: 28px 26px 30px; }
+    .herb-grid h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: #3f5426; margin-bottom: 10px; }
+    .herb-grid p { font-size: 0.92rem; line-height: 1.75; color: #4a3020; }
+    #herbs .season h4 { color: var(--prairie-gold); }
+    #herbs .season p { color: #d8d3bd; }
+    .herb-note { color: #b9b59f; font-size: 0.85rem; line-height: 1.7; max-width: 640px; margin: 48px auto 0; }
+
+    /* ── WATER, TRACTOR & PLAN ── */
+    #plan { background: var(--parchment); padding: 108px 40px; text-align: center; }
+    #plan .s-heading { color: var(--leather-brown); }
+    #plan .intro { color: #4a3020; max-width: 640px; margin: 0 auto 52px; font-size: 0.95rem; line-height: 1.75; }
+    .plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; max-width: 1100px; margin: 0 auto 28px; }
+    .plan-card { background: var(--bone-white); border: 1px solid rgba(196,134,42,0.3); text-align: left; }
+    .plan-card img { width: 100%; height: 230px; object-fit: cover; display: block; }
+    .plan-card div { padding: 26px 26px 28px; }
+    .plan-card h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--bowie-red); margin-bottom: 12px; }
+    .plan-card p { font-size: 0.9rem; line-height: 1.75; color: #4a3020; }
+    .season-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 1100px; margin: 0 auto; text-align: left; }
+    .season { border-top: 3px solid var(--prairie-gold); padding: 18px 4px 0; }
+    .season h4 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--bowie-red); margin-bottom: 8px; }
+    .season p { font-size: 0.88rem; line-height: 1.7; color: #4a3020; }
+
+    /* ── VIDEOS ── */
+    #videos { background: var(--leather-brown); padding: 108px 40px; text-align: center; }
+    #videos .s-heading { color: var(--bone-white); }
+    #videos .intro { color: #cfc4a8; max-width: 600px; margin: 0 auto 52px; font-size: 0.95rem; line-height: 1.75; }
+    .video-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px 20px; max-width: 1100px; margin: 0 auto 52px; text-align: left; }
+    .vid { position: relative; display: block; aspect-ratio: 9 / 16; overflow: hidden; background: #0d0700; }
+    .vid img, .vid iframe { width: 100%; height: 100%; object-fit: cover; display: block; border: 0; }
+    .vid .play {
+      position: absolute; top: 50%; left: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px;
+      border-radius: 50%; background: var(--bowie-red); transition: background 0.2s;
+    }
+    .vid .play::after {
+      content: ''; position: absolute; top: 18px; left: 23px;
+      border-left: 19px solid var(--bone-white); border-top: 12px solid transparent; border-bottom: 12px solid transparent;
+    }
+    .vid:hover .play { background: var(--texas-clay); }
+    .vid:focus-visible { outline: 3px solid var(--prairie-gold); outline-offset: 3px; }
+    .video-grid figcaption { padding-top: 12px; color: var(--bone-white); font-size: 0.9rem; line-height: 1.5; }
+    .video-grid time { display: block; color: var(--prairie-gold); font-size: 0.82rem; }
+
+    .ig-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--bone-white); margin: 92px 0 14px; }
+    .ig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 340px)); justify-content: center; gap: 28px; max-width: 1100px; margin: 0 auto 52px; }
+    .ig-grid iframe { width: 100%; height: 640px; border: 0; background: #fff; display: block; }
+
+    /* ── BUILDERS ── */
+    #builders { background: var(--bone-white); padding: 108px 40px; text-align: center; }
+    #builders .s-heading { color: var(--leather-brown); }
+    .crew { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 1100px; margin: 0 auto; text-align: left; }
+    .crew div { background: var(--parchment); border: 1px solid rgba(196,134,42,0.3); padding: 28px 24px; }
+    .crew h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--bowie-red); margin-bottom: 10px; }
+    .crew p { font-size: 0.9rem; line-height: 1.7; color: #4a3020; }
+
+    /* ── HERITAGE ── */
+    #heritage {
+      background: var(--bowie-red); padding: 108px 40px; text-align: center; position: relative;
+    }
+    #heritage::before {
+      content: '★'; position: absolute; font-size: 420px; color: rgba(255,255,255,0.04);
+      top: -60px; left: 50%; transform: translateX(-50%); line-height: 1; pointer-events: none;
+    }
+    #heritage .s-label { color: rgba(232,213,163,0.7); }
+    #heritage .s-heading { color: var(--bone-white); max-width: 680px; margin: 0 auto 20px; }
+    .heritage-body {
+      max-width: 680px; margin: 0 auto 52px;
+      font-size: 1rem; line-height: 1.9; color: rgba(232,213,163,0.88);
+    }
+    .heritage-body strong { color: var(--bone-white); }
+    .heritage-vals {
+      display: flex; justify-content: center; gap: 0; flex-wrap: wrap;
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: 1.15rem; color: var(--bone-white); letter-spacing: 2px;
+    }
+    .heritage-vals span { padding: 0 22px; border-right: 1px solid rgba(232,213,163,0.3); }
+    .heritage-vals span:last-child { border-right: none; }
+
+    /* ── FOOTER ── */
+    footer { background: #0d0700; padding: 64px 40px 28px; text-align: center; }
+    .footer-logo { width: 96px; height: 96px; margin: 0 auto 20px; display: block; }
+    .footer-brand {
+      font-family: 'Playfair Display', serif; font-size: 1rem;
+      color: var(--prairie-gold); letter-spacing: 3px; margin-bottom: 4px;
+    }
+    .footer-tagline {
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: 0.82rem; letter-spacing: 3px;
+      color: rgba(196,134,42,0.55); margin-bottom: 40px;
+    }
+    .footer-cols {
+      display: flex; justify-content: center; gap: 52px; flex-wrap: wrap; margin-bottom: 44px;
+    }
+    .fc h5 {
+      font-size: 0.62rem; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--prairie-gold); margin-bottom: 12px;
+    }
+    .fc p, .fc a {
+      font-size: 0.82rem; color: rgba(232,213,163,0.6);
+      line-height: 1.9; text-decoration: none; display: block;
+    }
+    .fc a:hover { color: var(--prairie-gold); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07); padding-top: 20px;
+      font-size: 0.68rem; color: rgba(232,213,163,0.25); letter-spacing: 1px;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .stats-row { grid-template-columns: repeat(3, 1fr); }
+      .about-grid { grid-template-columns: 1fr; }
+      .name-inner { grid-template-columns: 1fr; gap: 36px; }
+      .values-grid { grid-template-columns: repeat(2, 1fr); }
+      .plan-grid, .herb-grid { grid-template-columns: 1fr; }
+      .crew { grid-template-columns: repeat(2, 1fr); }
+      .story { grid-template-columns: repeat(2, 1fr); }
+      .video-grid { grid-template-columns: repeat(3, 1fr); }
+      .season-grid { grid-template-columns: repeat(2, 1fr); }
+      .build-grid { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+      .gallery .wide { grid-column: span 2; }
+    }
+    @media (max-width: 600px) {
+      nav { padding: 0 16px; }
+      .s-label, .hero-sub, .hero-loc, .btn, .stat-lbl, .specs-table td:first-child, .cost-note, .fc h5, .footer-bottom { font-size: 0.8rem; letter-spacing: 1.5px; }
+      .fc p, .fc a { font-size: 0.95rem; color: rgba(232,213,163,0.85); }
+      .fc a { padding: 6px 0; }
+      .footer-bottom { color: rgba(232,213,163,0.6); }
+      .gi .cap { opacity: 1; font-size: 0.78rem; letter-spacing: 1px; }
+      #hero, #about, #name, #land, #values, #build, #construction, #videos, #builders, #plan, #herbs, #heritage, footer { padding-left: 20px; padding-right: 20px; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .values-grid { grid-template-columns: 1fr; }
+      .season-grid { grid-template-columns: 1fr; }
+      .story { grid-template-columns: 1fr; }
+      .video-grid { grid-template-columns: 1fr 1fr; gap: 24px 12px; }
+      .crew { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 160px; }
+      .gallery .tall { grid-row: span 1; }
+    }
+    .crew p.thanks{margin-top:.6rem;font-style:italic;color:#B5462C}
+
+    /* ── PHONES: swipe rows, less empty space ── */
+    .swipe { display: none; }
+    @media (max-width: 600px) {
+      #about, #name, #land, #values, #build, #construction, #videos, #builders, #plan, #herbs, #heritage { padding-top: 60px; padding-bottom: 60px; }
+      html { scroll-padding-top: 62px; }
+      section .intro { margin-bottom: 28px !important; }
+      .s-rule { margin-bottom: 26px; }
+
+      #hero { min-height: calc(100svh - 24px); padding: 86px 20px 40px; }
+      #hero * { animation: none; }
+      .scroll-hint { display: none; }
+      .hero-logo { width: 200px; height: 200px; margin-bottom: 24px; }
+      .hero-title { letter-spacing: 1px; }
+      .hero-sub { margin-bottom: 22px; line-height: 1.7; }
+      .hero-divider { margin-bottom: 22px; }
+      .hero-tagline { letter-spacing: 1px; margin-bottom: 12px; }
+      .hero-loc { margin-bottom: 30px; }
+      .hero-cta { width: 100%; max-width: 340px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .hero-cta .btn { padding: 14px 8px; }
+      .hero-cta .btn:first-child { grid-column: span 2; }
+
+      .stats-row { gap: 12px; margin-bottom: 40px; }
+      .stat { padding: 20px 10px; }
+      .stat:last-child { grid-column: span 2; }
+      .about-grid, .build-grid { gap: 32px; }
+      .values-grid { gap: 14px; }
+      .val { padding: 22px 20px; }
+      .val-icon { font-size: 1.9rem; margin-bottom: 8px; }
+      .val h3 { margin-bottom: 6px; }
+
+      .story, .video-grid, .ig-grid, .plan-grid {
+        display: flex; gap: 14px; justify-content: flex-start; align-items: flex-start;
+        margin-left: -20px; margin-right: -20px; padding: 0 20px 14px;
+        overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .story > *, .plan-grid > * { flex: 0 0 82%; scroll-snap-align: start; }
+      .video-grid > figure { flex: 0 0 64%; scroll-snap-align: start; }
+      .ig-grid > * { flex: 0 0 300px; scroll-snap-align: start; }
+      .plan-grid { align-items: stretch; }
+      .story img, .story video { height: 300px; }
+      .video-grid { margin-bottom: 32px; }
+      .ig-title { margin-top: 56px; }
+      #herbs .story { margin-bottom: 36px; }
+      .swipe { display: block; margin: 0 0 14px; font-size: 0.9rem; font-weight: 600; color: var(--prairie-gold); text-align: left; }
+      #plan .swipe { color: var(--bowie-red); }
+
+      .herb-grid { gap: 12px; margin-bottom: 36px; }
+      .herb-grid div, .crew div { padding: 18px 18px 20px; }
+      .crew { gap: 12px; }
+      .crew h3, .herb-grid h3 { margin-bottom: 4px; }
+      .heritage-vals { gap: 6px 22px; }
+      .heritage-vals span { padding: 0; border-right: 0; }
+      footer { padding-top: 48px; }
+      .footer-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 16px; }
+    }
+</style>
+</head>
+<body>
+
+  <!-- ════ NAVIGATION ════ -->
+  <nav>
+    <a href="#hero" class="nav-brand">
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="200" cy="200" r="193" fill="#2C1A08"/>
+        <circle cx="200" cy="200" r="185" fill="#E8D5A3"/>
+        <circle cx="200" cy="200" r="170" fill="#F5EDD5"/>
+        <polygon points="200,131 210,161 240,162 216,181 225,209 200,192 175,209 184,181 160,162 190,161" fill="#C4862A" stroke="#8B2500" stroke-width="1.5"/>
+        <text x="200" y="256" text-anchor="middle" font-size="30" fill="#2C1A08" font-weight="bold" font-family="Georgia,serif">27</text>
+      </svg>
+      <span class="nav-brand-text">Ranch VoVo</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul class="nav-links" id="menu">
+      <li><a href="#about">The Ranch</a></li>
+      <li><a href="#land">The Land</a></li>
+      <li><a href="#values">Values</a></li>
+      <li><a href="#build">The Build</a></li>
+      <li><a href="#construction">Progress</a></li>
+      <li><a href="#videos">Videos</a></li>
+      <li><a href="#plan">The Plan</a></li>
+      <li><a href="herbs_and_bees.html">Herbs &amp; Bees</a></li>
+      <li><a href="wild_animals.html">Animals</a></li>
+      <li><a href="tractor.html">Tractor</a></li>
+      <li><a href="fire_and_links.html">Fire &amp; Links</a></li>
+      <li><a href="barn_floor_plan.html">Floor Plan</a></li>
+      <li><a href="barn_3d.html">3D Model</a></li>
+    </ul>
+  </nav>
+
+  <!-- ════ HERO ════ -->
+  <section id="hero">
+    <svg class="hero-logo" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,'Times New Roman',serif">
+      <defs>
+        <path id="tA" d="M 35,200 A 165,165 0 0,1 365,200" fill="none"/>
+        <path id="bA" d="M 48,200 A 152,152 0 0,0 352,200" fill="none"/>
+      </defs>
+      <circle cx="200" cy="200" r="193" fill="#2C1A08"/>
+      <circle cx="200" cy="200" r="185" fill="#E8D5A3"/>
+      <circle cx="200" cy="200" r="177" fill="none" stroke="#C4862A" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <circle cx="200" cy="200" r="170" fill="#F5EDD5"/>
+      <circle cx="200" cy="200" r="160" fill="none" stroke="#2C1A08" stroke-width="2"/>
+      <circle cx="200" cy="200" r="157" fill="#FAF3E0"/>
+      <g stroke="#C4862A" stroke-width="1.5" opacity="0.6">
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(0 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(10 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(20 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(30 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(40 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(50 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(60 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(70 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(80 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(90 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(100 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(110 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(120 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(130 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(140 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(150 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(160 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(170 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(180 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(190 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(200 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(210 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(220 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(230 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(240 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(250 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(260 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(270 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(280 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(290 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(300 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(310 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(320 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(330 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(340 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(350 200 200)"/>
+      </g>
+      <text font-size="24" font-weight="bold" fill="#2C1A08" letter-spacing="4" dy="3">
+        <textPath href="#tA" startOffset="50%" text-anchor="middle">★ RANCH VoVo ★</textPath>
+      </text>
+      <text font-size="13.5" fill="#8B2500" letter-spacing="2.5" dy="4">
+        <textPath href="#bA" startOffset="50%" text-anchor="middle">BOWIE  ·  TEXAS  ·  EST. 2025</textPath>
+      </text>
+      <line x1="58"  y1="204" x2="148" y2="204" stroke="#C4862A" stroke-width="1.5"/>
+      <line x1="58"  y1="200" x2="148" y2="200" stroke="#2C1A08" stroke-width="0.8"/>
+      <line x1="252" y1="204" x2="342" y2="204" stroke="#C4862A" stroke-width="1.5"/>
+      <line x1="252" y1="200" x2="342" y2="200" stroke="#2C1A08" stroke-width="0.8"/>
+      <polygon points="150,200 156,206 162,200 156,194" fill="#C4862A"/>
+      <polygon points="238,200 244,206 250,200 244,194" fill="#C4862A"/>
+      <polygon points="200,131 210,161 240,162 216,181 225,209 200,192 175,209 184,181 160,162 190,161"
+               fill="#C4862A" stroke="#8B2500" stroke-width="1.5"/>
+      <polygon points="200,145 206,165 224,166 210,177 215,195 200,185 185,195 190,177 176,166 194,165"
+               fill="#D4962A" opacity="0.5"/>
+      <text x="200" y="232" text-anchor="middle" font-size="10" fill="#8B2500" letter-spacing="4" font-weight="bold">TRACT</text>
+      <text x="200" y="256" text-anchor="middle" font-size="30" fill="#2C1A08" font-weight="bold" letter-spacing="1">27</text>
+      <g transform="translate(200,288) scale(0.78)">
+        <path d="M -42,5 L -42,-5 L 5,-15 L 42,-8 L 52,0 L 42,8 L 5,15 Z" fill="#7a8898" stroke="#4a5860" stroke-width="0.8"/>
+        <line x1="-28" y1="-3" x2="36" y2="-3" stroke="#9ab0b8" stroke-width="1.5" opacity="0.7"/>
+        <path d="M 32,-8 L 52,0 L 32,0" fill="#6a7880" opacity="0.5"/>
+        <rect x="-48" y="-18" width="7" height="36" fill="#5a3a1a" rx="1"/>
+        <path d="M -82,9 Q -92,6 -92,0 Q -92,-6 -82,-9 L -48,-9 L -48,9 Z" fill="#3a1a08" stroke="#5a3010" stroke-width="0.8"/>
+        <line x1="-82" y1="-5" x2="-49" y2="-5" stroke="#6a3a18" stroke-width="1" opacity="0.6"/>
+        <line x1="-82" y1="0"  x2="-49" y2="0"  stroke="#6a3a18" stroke-width="1" opacity="0.6"/>
+        <line x1="-82" y1="5"  x2="-49" y2="5"  stroke="#6a3a18" stroke-width="1" opacity="0.6"/>
+        <ellipse cx="-84" cy="0" rx="9" ry="11" fill="#4a2810" stroke="#2a1008" stroke-width="0.8"/>
+        <ellipse cx="-84" cy="0" rx="5" ry="7"  fill="#3a2008" opacity="0.6"/>
+      </g>
+      <text x="200" y="320" text-anchor="middle" font-size="8.5" fill="#8B2500" letter-spacing="2.5">MONTAGUE COUNTY, TEXAS</text>
+    </svg>
+
+    <p class="hero-vovo">Welcome to</p>
+    <h1 class="hero-title">Ranch VoVo</h1>
+    <p class="hero-sub">Tract 27 &nbsp;·&nbsp; Bowie, Texas &nbsp;·&nbsp; Montague County</p>
+    <div class="hero-divider"></div>
+    <p class="hero-tagline">Courage &nbsp;·&nbsp; Strength &nbsp;·&nbsp; Faith</p>
+    <p class="hero-loc">10.01 Acres &nbsp;·&nbsp; Est. 2025</p>
+    <div class="hero-cta">
+      <a href="#about" class="btn btn-red">Explore the Ranch</a>
+      <a href="barn_floor_plan.html" class="btn btn-gold">Floor Plan</a>
+      <a href="barn_3d.html" class="btn btn-gold">3D Model</a>
+    </div>
+    <div class="scroll-hint">Scroll</div>
+  </section>
+
+  <!-- ════ ABOUT ════ -->
+  <section id="about">
+    <div class="about-inner">
+      <div class="stats-row">
+        <div class="stat"><span class="stat-val">10.01</span><span class="stat-lbl">Acres</span></div>
+        <div class="stat"><span class="stat-val">2,700</span><span class="stat-lbl">Sq Ft Covered</span></div>
+        <div class="stat"><span class="stat-val">12'</span><span class="stat-lbl">Wall Height</span></div>
+        <div class="stat"><span class="stat-val">#27</span><span class="stat-lbl">Tract</span></div>
+        <div class="stat"><span class="stat-val">2025</span><span class="stat-lbl">Established</span></div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <span class="s-label">About</span>
+          <h2 class="s-heading">A Ranch Built to Last<br>Generations</h2>
+          <div class="s-rule"></div>
+          <p>
+            <span class="hl">Ranch VoVo</span> sits on <span class="hl">10.01 acres</span> of North Texas prairie
+            in Montague County, just outside Bowie, TX. The name honors the grandfathers of our family, and the ranch is a place of open skies, red clay soil, wildflowers, and wide horizons.
+          </p>
+          <p>
+            A brand-new <span class="hl">30'×40'×12' metal shop/barndominium</span> with a 20' covered
+            front and a 15' covered side now anchors the property — 45'×60' under a single roof, standing on a freshly poured
+            concrete slab, the foundation for years of memories, hard work, and family.
+          </p>
+          <p>
+            The land itself tells the story: tall prairie grasses, iron-red clay soil, cedar and mesquite,
+            butterflies over wildflowers, and a sky so wide it reminds you why they call it the Lone Star State.
+          </p>
+        </div>
+        <div class="about-photo">
+          <img src="photos/web/gate_with_flags.jpg" alt="The Ranch VoVo gate with flags, and the barn behind it"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ THE NAME ════ -->
+  <section id="name">
+    <div class="name-inner">
+      <div class="name-pics">
+      <figure>
+        <img src="photos/web/family_barn_night.jpg" alt="Family sitting together under the lights of the barn at night, with pumpkins, a blue play tent and a fire glowing in front" loading="lazy"/>
+        <figcaption>Family together at Ranch VoVo.</figcaption>
+      </figure>
+      <figure>
+        <img src="photos/web/pumpkin_night.jpg" alt="Family carving pumpkins on a blanket in front of the barn, with the fire glowing red" loading="lazy"/>
+        <figcaption>Carving pumpkins by the fire.</figcaption>
+      </figure>
+      </div>
+      <div>
+        <span class="s-label">Our Name</span>
+        <h2 class="s-heading">What Does<br>VoVo Mean?</h2>
+        <div class="s-rule"></div>
+        <p>Our family comes from Brazil, where people speak Portuguese. There, children call their grandfather <strong lang="pt">vovô</strong> and their grandmother <strong lang="pt">vovó</strong>.</p>
+        <p>So Ranch VoVo is, more or less, <strong>Grandpa's Ranch</strong>. The name honors the grandfathers of our family, and it belongs to everybody who comes to sit by the fire.</p>
+        <p class="say-it">Say it like this: voh-VOH for grandpa, voh-VAW for grandma.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ THE LAND ════ -->
+  <section id="land">
+    <span class="s-label">The Land</span>
+    <h2 class="s-heading" style="color:var(--bone-white)">10.01 Acres of<br>North Texas Prairie</h2>
+    <div class="s-rule center"></div>
+    <p class="intro">Red clay soil, wildflowers, open sky — Tract 27 is alive with the beauty of the Texas plains through every season.</p>
+
+    <div class="gallery">
+      <div class="gi tall wide">
+        <img src="history/ranch_vovo_green_meadow_lone_tree.jpeg" alt="Green meadow lone tree"/>
+        <div class="cap">The Meadow — Tract 27</div>
+      </div>
+      <div class="gi">
+        <img src="photos/web/orange_butterfly.jpg" alt="Orange butterfly"/>
+        <div class="cap">Orange Butterfly</div>
+      </div>
+      <div class="gi">
+        <img src="photos/web/purple_ironweed.jpg" alt="Purple ironweed"/>
+        <div class="cap">Purple Ironweed</div>
+      </div>
+      <div class="gi">
+        <img src="photos/web/yellow_wildflowers.jpg" alt="Yellow wildflower meadow"/>
+        <div class="cap">Wildflower Meadow</div>
+      </div>
+      <div class="gi">
+        <img src="photos/web/sitting_in_meadow.jpg" alt="Sitting in the meadow"/>
+        <div class="cap">A Quiet Moment</div>
+      </div>
+      <div class="gi">
+        <img src="photos/web/buckeye_butterfly.jpg" alt="Buckeye butterfly"/>
+        <div class="cap">Buckeye Butterfly</div>
+      </div>
+      <div class="gi">
+        <img src="photos/web/motorcycle_ranch_road.jpg" alt="Motorcycle on ranch road"/>
+        <div class="cap">Ranch Road</div>
+      </div>
+      <div class="gi">
+        <img src="Fence/entrance.jpg" alt="White Ranch VoVo entrance with flags, the gate and the barn behind it"/>
+        <div class="cap">Main Entrance</div>
+      </div>
+      <div class="gi">
+        <img src="Fence/ranch_vovo_fence_gate_entrance.jpg" alt="Fence gate"/>
+        <div class="cap">The Gate</div>
+      </div>
+      <div class="gi">
+        <img src="history/ranch_vovo_winter_grassland_bare_trees.jpeg" alt="Winter grassland"/>
+        <div class="cap">Winter Prairie</div>
+      </div>
+      <div class="gi">
+        <img src="history/ranch_vovo_driving_gravel_road.jpeg" alt="Gravel road"/>
+        <div class="cap">Gravel Road</div>
+      </div>
+      <div class="gi">
+        <img src="photos/web/ladybug.jpg" alt="Ladybug"/>
+        <div class="cap">Life on the Ranch</div>
+      </div>
+      <div class="gi">
+        <img src="photos/web/angus_cows.jpg" alt="Black Angus cows grazing on a green hill beside the road"/>
+        <div class="cap">Angus Cows in the Region</div>
+      </div>
+    </div>
+    <p style="margin-top:48px"><a href="wild_animals.html" class="btn btn-gold">Meet the Wild Neighbors</a></p>
+  </section>
+
+  <!-- ════ VALUES ════ -->
+  <section id="values">
+    <span class="s-label">Brand Values</span>
+    <h2 class="s-heading">What We Stand For</h2>
+    <div class="s-rule center"></div>
+    <div class="values-grid">
+      <div class="val">
+        <span class="val-n">01</span>
+        <span class="val-icon">⚔️</span>
+        <h3>Courage</h3>
+        <p>Named after James "Jim" Bowie, who stood firm at the Alamo and never backed down. We carry that bold spirit into everything we build here on Tract 27.</p>
+      </div>
+      <div class="val">
+        <span class="val-n">02</span>
+        <span class="val-icon">🏗️</span>
+        <h3>Strength</h3>
+        <p>North Texas ranch land demands resilience. Steel buildings, red-clay soil, wide-open skies — this place is built to endure, generation after generation.</p>
+      </div>
+      <div class="val">
+        <span class="val-n">03</span>
+        <span class="val-icon">⭐</span>
+        <h3>Faith</h3>
+        <p>The Lone Star symbolizes the faith of those who built Texas, one acre and one beam at a time. We build with purpose, for those who come after us.</p>
+      </div>
+      <div class="val">
+        <span class="val-n">04</span>
+        <span class="val-icon">🤠</span>
+        <h3>Heritage</h3>
+        <p>Honoring the Chisholm Trail, Montague County ranching tradition, and the generations who worked this land before us. Tract 27 carries that legacy forward.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ THE BUILD ════ -->
+  <section id="build">
+    <div class="build-inner">
+      <span class="s-label">The Build</span>
+      <h2 class="s-heading">Shop / Barndominium<br>Tract 27</h2>
+      <div class="s-rule"></div>
+
+      <div class="build-grid">
+        <div>
+          <table class="specs-table">
+            <tr><td>Structure</td><td>Metal Building — Steel Frame</td></tr>
+            <tr><td>Main Shop</td><td><strong>30' W × 40' L × 12' H</strong> — 1,200 sq ft</td></tr>
+            <tr><td>Covered Front</td><td><strong>45' W × 20' D</strong> — 900 sq ft, open</td></tr>
+            <tr><td>Covered Side</td><td><strong>15' W × 40' L</strong> — 600 sq ft, tractor parking</td></tr>
+            <tr><td>Total Under Roof</td><td><strong>45' × 60' — 2,700 sq ft</strong>, one single roof</td></tr>
+            <tr><td>Foundation</td><td>New Concrete Slab — 45' × 60'</td></tr>
+            <tr><td>Insulation</td><td>Closed-Cell Spray Foam — All Interior Surfaces Painted</td></tr>
+            <tr><td>Windows</td><td>4 × 3'×3' Steel-Framed, one on each wall</td></tr>
+            <tr><td>Bathroom</td><td>8'×10' Full Bath (Front Left Corner) — Toilet, Sink &amp; Shower</td></tr>
+            <tr><td>Electrical</td><td>200A Panel Included · Service Line NOT incl.</td></tr>
+            <tr><td>Entry Door</td><td>Front, Facing the Road</td></tr>
+            <tr><td>Overhead Door</td><td>12' Wide — Opens to the Covered Side</td></tr>
+            <tr><td>Contractor</td><td>Brandon Hoffman</td></tr>
+          </table>
+          <div class="build-links">
+            <a href="barn_floor_plan.html" class="btn btn-red">View Floor Plan</a>
+            <a href="barn_3d.html" class="btn btn-gold">View 3D Model</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="about-photo">
+            <img src="Barn/ranch_vovo_tract27_barn_floor_plan_sketch.jpg" alt="Hand-drawn barn floor plan sketch"/>
+          </div>
+          <p class="cost-note">The first sketch of the barn, drawn by hand in April 2025.</p>
+
+          <div class="contractor">
+            <div>
+              <h4>General Contractor</h4>
+              <p>
+                <strong style="color:var(--bone-white)">Brandon Hoffman</strong><br>
+                Bowie, Texas<br>
+                <a href="tel:9402552562">(940) 255-2562</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ CONSTRUCTION ════ -->
+  <section id="construction">
+    <span class="s-label">Construction Progress</span>
+    <h2 class="s-heading" style="color:var(--bone-white)">From Open Land<br>to Ranch VoVo</h2>
+    <div class="s-rule center"></div>
+    <p class="intro">How the ranch came together, one photo at a time, from a stake in the grass to a finished barn.</p>
+
+    <p class="swipe" aria-hidden="true">Swipe to follow the story &rarr;</p>
+    <div class="story">
+      <figure>
+        <img src="photos/web/first_stake.jpg" alt="A wooden stake marking Tract 27 on the open land." loading="lazy"/>
+        <figcaption><time>March 2024</time>Where it all starts: a wooden stake marks Tract 27. The land becomes ours this month.</figcaption>
+      </figure>
+      <figure>
+        <img src="photos/web/electric_pole.jpg" alt="The first power pole goes up on open land." loading="lazy"/>
+        <figcaption><time>April 2024</time>The first power pole goes up on open land.</figcaption>
+      </figure>
+      <figure>
+        <img src="Slab/ranch_vovo_concrete_slab_pour_night_rebar_crew.jpeg" alt="Before sunrise, the crew starts the pour over the rebar." loading="lazy"/>
+        <figcaption><time>April 18, 2025, 6:27 am</time>Before sunrise, the crew starts the pour over the rebar.</figcaption>
+      </figure>
+      <figure>
+        <img src="Slab/ranch_vovo_concrete_slab_pour_night_workers.jpeg" alt="Concrete by floodlight." loading="lazy"/>
+        <figcaption><time>April 18, 2025, 6:28 am</time>Concrete by floodlight.</figcaption>
+      </figure>
+      <figure>
+        <img src="Slab/ranch_vovo_concrete_slab_finished_front_view.jpeg" alt="By the same afternoon, the 45 by 60 foot slab is down." loading="lazy"/>
+        <figcaption><time>April 18, 2025, 4:51 pm</time>By the same afternoon, the 45 by 60 foot slab is down.</figcaption>
+      </figure>
+      <figure>
+        <img src="Fence/ranch_vovo_entrance_pipe_delivery.jpg" alt="Steel pipe arrives for the entrance." loading="lazy"/>
+        <figcaption><time>March 6, 2026</time>Steel pipe arrives for the entrance.</figcaption>
+      </figure>
+      <figure>
+        <img src="Fence/ranch_vovo_entrance_frame_unpainted.jpg" alt="The entrance is welded and standing, still bare steel." loading="lazy"/>
+        <figcaption><time>March 28, 2026</time>The entrance is welded and standing, still bare steel.</figcaption>
+      </figure>
+      <figure>
+        <video src="photos/web/well_drilling.mp4" poster="photos/web/well_drilling.jpg" controls muted playsinline preload="none" aria-label="Water coming up as the well is drilled"></video>
+        <figcaption><time>March 31, 2026</time>Water! 240 feet down, 30 gallons a minute.</figcaption>
+      </figure>
+      <figure>
+        <img src="Fence/ranch_vovo_entrance_red_clay_drive.jpg" alt="White paint, and a red clay base for the drive." loading="lazy"/>
+        <figcaption><time>April 14, 2026</time>White paint, and a red clay base for the drive.</figcaption>
+      </figure>
+      <figure>
+        <img src="Fence/ranch_vovo_gate_gravel_drive.jpg" alt="Gravel down, gate closed, sign up. This is the view from inside." loading="lazy"/>
+        <figcaption><time>April 2026</time>Gravel down, gate closed, sign up. This is the view from inside.</figcaption>
+      </figure>
+      <figure>
+        <img src="photos/web/barn_steel_frame.jpg" alt="The barn stands up in steel." loading="lazy"/>
+        <figcaption><time>May 9, 2026</time>The barn stands up in steel.</figcaption>
+      </figure>
+      <figure>
+        <img src="photos/web/barn_roof_frame.jpg" alt="Looking up through the roof frame." loading="lazy"/>
+        <figcaption><time>May 9, 2026</time>Looking up through the roof frame.</figcaption>
+      </figure>
+      <figure>
+        <img src="photos/web/barn_walls_going_up.jpg" alt="Walls on, roof next." loading="lazy"/>
+        <figcaption><time>May 20, 2026</time>Walls on, roof next.</figcaption>
+      </figure>
+      <figure>
+        <img src="photos/web/well_house.jpg" alt="The small white well house in the grass, with the new barn behind it under a blue sky" loading="lazy"/>
+        <figcaption><time>May 22, 2026</time>The little white well house keeps our water safe, with the barn right behind it.</figcaption>
+      </figure>
+      <figure>
+        <img src="photos/web/barn_enclosed.jpg" alt="The barn is closed in, all under one roof." loading="lazy"/>
+        <figcaption><time>May 26, 2026</time>The barn is closed in, all under one roof.</figcaption>
+      </figure>
+      <figure>
+        <img src="photos/web/barn_first_outlets.jpg" alt="A metal outlet box on a red steel beam inside the barn, with its cable running up the bare metal wall" loading="lazy"/>
+        <figcaption><time>Summer 2026</time>Power inside the barn! Brian puts in the outlets, before the walls get their foam.</figcaption>
+      </figure>
+      <figure>
+        <img src="photos/web/septic_tanks.jpg" alt="Two round concrete septic tanks set in a deep red clay trench, with white pipes" loading="lazy"/>
+        <figcaption><time>Summer 2026</time>The septic tanks go into the red clay. Not pretty, but we are very glad to have them.</figcaption>
+      </figure>
+      <figure>
+        <img src="photos/web/barn_spray_foam.jpg" alt="Spray foam covers the inside walls." loading="lazy"/>
+        <figcaption><time>September 7, 2026</time>Spray foam covers the inside walls.</figcaption>
+      </figure>
+      <figure>
+        <img src="photos/web/tractor_arrives.jpg" alt="The Yanmar arrives." loading="lazy"/>
+        <figcaption><time>September 30, 2026</time>The Yanmar arrives.</figcaption>
+      </figure>
+      <figure>
+        <img src="photos/web/storage_shed.jpg" alt="A storage shed goes up beside the barn." loading="lazy"/>
+        <figcaption><time>October 6, 2026</time>A storage shed goes up beside the barn.</figcaption>
+      </figure>
+      <figure>
+        <img src="photos/web/gate_with_flags.jpg" alt="Flags on the gate, barn behind it." loading="lazy"/>
+        <figcaption><time>November 15, 2026</time>Flags on the gate, barn behind it.</figcaption>
+      </figure>
+      <figure>
+        <img src="photos/web/barn_inside.jpg" alt="Inside: bright, finished and lived in." loading="lazy"/>
+        <figcaption><time>December 18, 2026</time>Inside: bright, finished and lived in.</figcaption>
+      </figure>
+      <figure>
+        <img src="photos/web/first_party.jpg" alt="Water poured into a very big pot on the barn stove, with two frying pans beside it" loading="lazy"/>
+        <figcaption><time>The first party</time>A barn full of friends from Frisco, and a pot big enough for all of them.</figcaption>
+      </figure>
+      <figure>
+        <img src="photos/web/barn_sofa.jpg" alt="A woman in a camo cap sitting on the new gray sofa inside the barn" loading="lazy"/>
+        <figcaption><time>December 2026</time>A sofa in the barn. Now we can sit down and enjoy it.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ════ VIDEOS ════ -->
+  <section id="videos">
+    <span class="s-label">Videos</span>
+    <h2 class="s-heading">The First Months<br>on the Land</h2>
+    <div class="s-rule center"></div>
+    <p class="intro">Our own videos from the spring and summer of 2024, before the barn, the fence and the gate.</p>
+    <audio id="ranch-guitar" src="music/ranch_guitar.m4a" preload="none" loop></audio>
+    <audio id="ranch-banjo" src="music/ranch_banjo.m4a" preload="none" loop></audio>
+    <audio id="ranch-clouds" src="music/ranch_clouds.m4a" preload="none" loop></audio>
+    <audio id="ranch-road" src="music/ranch_road.m4a" preload="none" loop></audio>
+    <audio id="ranch-fields" src="music/ranch_fields.m4a" preload="none" loop></audio>
+    <audio id="ranch-mandolin" src="music/ranch_mandolin.m4a" preload="none" loop></audio>
+    <p class="swipe" aria-hidden="true">Swipe for more videos &rarr;</p>
+    <div class="video-grid">
+      <figure>
+        <a class="vid" href="https://www.youtube.com/watch?v=2QckW5rCztE" target="_blank" rel="noopener" data-id="2QckW5rCztE" data-music="ranch-guitar" aria-label="Play video: Our first day on the land"><img src="https://i.ytimg.com/vi/2QckW5rCztE/hqdefault.jpg" alt="" loading="lazy"/><span class="play"></span></a>
+        <figcaption>Our first day on the land, with a little guitar</figcaption>
+      </figure>
+      <figure>
+        <a class="vid" href="https://www.youtube.com/watch?v=N8pMiVYwPtc" target="_blank" rel="noopener" data-id="N8pMiVYwPtc" data-music="ranch-banjo" aria-label="Play video: Digging into the red clay"><img src="https://i.ytimg.com/vi/N8pMiVYwPtc/hq720.jpg" alt="" loading="lazy"/><span class="play"></span></a>
+        <figcaption><time>March 24, 2024</time>Digging into the red clay</figcaption>
+      </figure>
+      <figure>
+        <a class="vid" href="https://www.youtube.com/watch?v=6he9uECU0sY" target="_blank" rel="noopener" data-id="6he9uECU0sY" data-music="ranch-clouds" aria-label="Play video: Big clouds, and the neighborhood cows"><img src="https://i.ytimg.com/vi/6he9uECU0sY/hq720.jpg" alt="" loading="lazy"/><span class="play"></span></a>
+        <figcaption><time>March 24, 2024 (1:16)</time>Big clouds, and the neighborhood cows</figcaption>
+      </figure>
+      <figure>
+        <a class="vid" href="https://www.youtube.com/watch?v=EWSXP38WDxc" target="_blank" rel="noopener" data-id="EWSXP38WDxc" data-music="ranch-road" aria-label="Play video: Driving the country road"><img src="https://i.ytimg.com/vi/EWSXP38WDxc/hq720.jpg" alt="" loading="lazy"/><span class="play"></span></a>
+        <figcaption><time>March 24, 2024 (3:09)</time>Driving the country road</figcaption>
+      </figure>
+      <figure>
+        <a class="vid" href="https://www.youtube.com/watch?v=d7ItBgv0khQ" target="_blank" rel="noopener" data-id="d7ItBgv0khQ" data-music="ranch-fields" aria-label="Play video: A drive past the open fields"><img src="https://i.ytimg.com/vi/d7ItBgv0khQ/hq720.jpg" alt="" loading="lazy"/><span class="play"></span></a>
+        <figcaption><time>March 24, 2024 (3:31)</time>A drive past the open fields</figcaption>
+      </figure>
+      <figure>
+        <a class="vid" href="https://www.youtube.com/watch?v=ooYFSYhjqwU" target="_blank" rel="noopener" data-id="ooYFSYhjqwU" aria-label="Play video: A sunny day in the camp chairs"><img src="https://i.ytimg.com/vi/ooYFSYhjqwU/hq720.jpg" alt="" loading="lazy"/><span class="play"></span></a>
+        <figcaption><time>April 21, 2024</time>A sunny day in the camp chairs</figcaption>
+      </figure>
+      <figure>
+        <a class="vid" href="https://www.youtube.com/watch?v=wju9kvcwsqY" target="_blank" rel="noopener" data-id="wju9kvcwsqY" data-music="ranch-mandolin" aria-label="Play video: Green grass and blue sky"><img src="https://i.ytimg.com/vi/wju9kvcwsqY/hq720.jpg" alt="" loading="lazy"/><span class="play"></span></a>
+        <figcaption><time>April 21, 2024</time>Green grass and blue sky</figcaption>
+      </figure>
+      <figure>
+        <a class="vid" href="https://www.youtube.com/watch?v=jSb-c-NQTLY" target="_blank" rel="noopener" data-id="jSb-c-NQTLY" aria-label="Play video: The big tree in the meadow"><img src="https://i.ytimg.com/vi/jSb-c-NQTLY/hq720.jpg" alt="" loading="lazy"/><span class="play"></span></a>
+        <figcaption><time>June 12, 2024</time>The big tree in the meadow</figcaption>
+      </figure>
+      <figure>
+        <a class="vid" href="https://www.youtube.com/watch?v=0UV42OTUODk" target="_blank" rel="noopener" data-id="0UV42OTUODk" aria-label="Play video: The prairie at dusk"><img src="https://i.ytimg.com/vi/0UV42OTUODk/hq720.jpg" alt="" loading="lazy"/><span class="play"></span></a>
+        <figcaption><time>June 16, 2024</time>The prairie at dusk</figcaption>
+      </figure>
+      <figure>
+        <a class="vid" href="https://www.youtube.com/watch?v=5ZMQ9h8Qkyo" target="_blank" rel="noopener" data-id="5ZMQ9h8Qkyo" aria-label="Play video: A baby tree in the red clay"><img src="https://i.ytimg.com/vi/5ZMQ9h8Qkyo/hqdefault.jpg" alt="" loading="lazy"/><span class="play"></span></a>
+        <figcaption><time>June 17, 2024 (2:01)</time>A baby tree in the red clay</figcaption>
+      </figure>
+    </div>
+    <a href="https://www.youtube.com/@ranchvovo" target="_blank" rel="noopener" class="btn btn-gold">See Our YouTube Channel</a>
+
+    <h3 class="ig-title">From Our Instagram</h3>
+    <p class="intro">Flowers, butterflies and sunsets from the summer of 2024.</p>
+    <p class="swipe" aria-hidden="true">Swipe for more &rarr;</p>
+    <div class="ig-grid">
+      <iframe data-src="https://www.instagram.com/reel/C8j0npZu6Da/embed/" title="Instagram video: A butterfly on a red wildflower" scrolling="no" allowfullscreen></iframe>
+      <iframe data-src="https://www.instagram.com/reel/C8bA8ePt_Jo/embed/" title="Instagram video: Sunset behind the big tree" scrolling="no" allowfullscreen></iframe>
+      <iframe data-src="https://www.instagram.com/reel/C8dtiISO5vy/embed/" title="Instagram video: Listen to the birds" scrolling="no" allowfullscreen></iframe>
+      <iframe data-src="https://www.instagram.com/reel/C8hAcRMujuY/embed/" title="Instagram video: The green field in June" scrolling="no" allowfullscreen></iframe>
+      <iframe data-src="https://www.instagram.com/reel/C-TqQglJpEB/embed/" title="Instagram video: A bright pink flower in the grass" scrolling="no" allowfullscreen></iframe>
+      <iframe data-src="https://www.instagram.com/reel/C-ioP02yX1f/embed/" title="Instagram video: Purple ironweed in the wind" scrolling="no" allowfullscreen></iframe>
+    </div>
+    <a href="https://www.instagram.com/ranch_vovo/" target="_blank" rel="noopener" class="btn btn-gold">See Our Instagram</a>
+  </section>
+
+  <!-- ════ BUILDERS ════ -->
+  <section id="builders">
+    <span class="s-label">Thank You</span>
+    <h2 class="s-heading">The People Who<br>Built It</h2>
+    <div class="s-rule center"></div>
+    <div class="crew">
+      <div><h3>The Land</h3><p>Danny Weisenberg sold us the land, 10.01 acres, in March 2024.</p><p class="thanks">Thank you, Danny, for the land where all of this began.</p></div>
+      <div><h3>Brandon Hoffman</h3><p>The metal building: shop, covered front and covered side. Bowie, Texas.</p><p class="thanks">Thank you, Brandon, for the barn at the heart of our ranch.</p></div>
+      <div><h3>WB Jones Construction</h3><p>Brad Jones prepared the soil, leveled the pad and poured the slab. Bowie, Texas.</p><p class="thanks">Thank you, Brad, and thank you to the crew who started before sunrise.</p></div>
+      <div><h3>KHS</h3><p>Kavin Heugatter built the fence, welded braces, front entrance, gate, Ranch VoVo sign, culvert and rock drive. Bowie, Texas.</p><p class="thanks">Thank you, Kavin. We smile every time we see that gate.</p></div>
+      <div><h3>Prater Water Well</h3><p>Bill Prater's crew drilled the well and set the pump and well house. Bowie, Texas.</p><p class="thanks">"Good well," and it is! Thank you, Bill, and your crew.</p></div>
+      <div><h3>Lone Star Backhoe &amp; Septic</h3><p>Kasey Denson's team put in the septic system and the water line. Bowie, Texas.</p><p class="thanks">Thank you, Kasey, and your team, for the important work under the ground.</p></div>
+      <div><h3>A5 Construction</h3><p>Dale Alderete built the bathroom.</p><p class="thanks">Thank you, Dale. The bathroom made the barn feel like a home.</p></div>
+      <div><h3>Brian</h3><p>All the electrical installation, and he came back to put in the big fans and the outlets for the oven.</p><p class="thanks">Thank you, Brian, for the good work, and for coming back.</p></div>
+      <div><h3>BK Electric</h3><p>The electrical box on the pole. Bowie, Texas.</p><p class="thanks">Thank you for getting our power connected.</p></div>
+      <div><h3>Wise Electric Cooperative</h3><p>Electric service to the ranch.</p><p class="thanks">Thank you for bringing electricity out to us.</p></div>
+    </div>
+  </section>
+
+  <!-- ════ WATER, TRACTOR & PLAN ════ -->
+  <section id="plan">
+    <span class="s-label">Working the Land</span>
+    <h2 class="s-heading">Water, Tractor<br>&amp; Planting Plan</h2>
+    <div class="s-rule center"></div>
+    <p class="intro">With the barn, entrance and fence in place, the work moves to the land itself: clearing, planting and caring for all 10.01 acres.</p>
+
+    <p class="swipe" aria-hidden="true">Swipe for more &rarr;</p>
+    <div class="plan-grid">
+      <div class="plan-card">
+        <img src="photos/web/barn_and_well_house.jpg" alt="White well house in front of the barn"/>
+        <div><h3>The Well</h3>
+        <p>Drilled March 31, 2026: 240 feet deep and 30 gallons per minute. The driller's verdict was two words: "good well." It has its own white well house near the barn.</p></div>
+      </div>
+      <div class="plan-card">
+        <img src="photos/web/tractor_yanmar.jpg" alt="Red Yanmar tractor beside the barn slab"/>
+        <div><h3>The Tractor</h3>
+        <p>A Yanmar YT347 compact tractor does the heavy work: clearing mesquite, tilling out roots and mowing. It lives under the 15-foot covered side of the barn. <a href="tractor.html" style="color:var(--bowie-red)">See the specs and service schedule</a></p></div>
+      </div>
+      <div class="plan-card">
+        <img src="Fence/ranch_vovo_fence_line_tposts.jpg" alt="Barbed wire fence line"/>
+        <div><h3>The Fence</h3>
+        <p>Five-strand barbed wire on T-posts with welded white corner braces, and a four-rail entrance with a 16-foot gate under the Ranch VoVo sign.</p></div>
+      </div>
+    </div>
+
+    <div class="season-grid">
+      <div class="season"><h4>Fall 2026</h4><p>Clean-up, firebreak, raised garden beds and wildflower seed.</p></div>
+      <div class="season"><h4>Winter 2026–27</h4><p>Mesquite and cedar removal, windbreak and shade trees, then fruit and pecan trees.</p></div>
+      <div class="season"><h4>Spring 2027</h4><p>Native grass meadow, a mowed walking loop and the warm-season garden.</p></div>
+      <div class="season"><h4>Summer 2027</h4><p>Deep watering for new trees, mowing, and starting the fall garden.</p></div>
+    </div>
+  </section>
+
+  <!-- ════ HERB FIELD ════ -->
+  <section id="herbs">
+    <span class="s-label">What Comes Next</span>
+    <h2 class="s-heading">The Herb Field</h2>
+    <div class="s-rule center"></div>
+    <p class="intro">The next dream is a ranch that earns its keep. The idea: a field of herbs for tea, for the kitchen and for traditional home remedies, grown in our own red soil, with bees to go with them.</p>
+
+    <p class="swipe" aria-hidden="true">Swipe for more &rarr;</p>
+    <div class="story">
+      <figure>
+        <img src="photos/web/rotary_cutter.jpg" alt="Tractor pulling the rotary cutter, with the Ranch VoVo entrance behind it" loading="lazy"/>
+        <figcaption><time>First, cut</time>The rotary cutter takes down the small mesquites and the tall brush.</figcaption>
+      </figure>
+      <figure>
+        <img src="photos/web/mesquite_roots.jpg" alt="Mesquite stump and roots in the tractor bucket" loading="lazy"/>
+        <figcaption><time>Then, pull the roots</time>Mesquite grows back from the root, so the roots come out too.</figcaption>
+      </figure>
+      <figure>
+        <img src="photos/web/tilled_front_dusk.jpg" alt="The tilled front field at sunset, beside the ranch entrance" loading="lazy"/>
+        <figcaption><time>Now, till</time>The front field in December 2026, dark and freshly tilled. The back is still waiting its turn.</figcaption>
+      </figure>
+    </div>
+
+    <div class="herb-grid">
+      <div><h3>For Tea</h3><p>Mint, lemon balm, chamomile and lemon verbena.</p></div>
+      <div><h3>For the Kitchen</h3><p>Rosemary, oregano, thyme, sage, basil and Mexican tarragon.</p></div>
+      <div><h3>For Home Remedies</h3><p>Lavender, calendula, purple coneflower and wild bergamot, plants with a long tradition of home use.</p></div>
+    </div>
+
+    <div class="season-grid">
+      <div class="season"><h4>Winter</h4><p>Test the soil, mix in compost and shape raised rows so the clay can drain.</p></div>
+      <div class="season"><h4>Spring</h4><p>Plant a small trial of each herb near the well and see what loves this place.</p></div>
+      <div class="season"><h4>Summer</h4><p>Water, harvest and dry the first bunches in the shade of the barn.</p></div>
+      <div class="season"><h4>Fall</h4><p>Plant more of the winners and get the first herbs and teas ready to share.</p></div>
+    </div>
+    <p style="margin-top:48px"><a href="herbs_and_bees.html" class="btn btn-gold">Herbs, Bees &amp; Map</a></p>
+    <p class="herb-note">These are our first picks, and the field will have the final word. Traditional uses are shared for interest only and are not medical advice.</p>
+  </section>
+
+  <!-- ════ HERITAGE ════ -->
+  <section id="heritage">
+    <span class="s-label">Heritage</span>
+    <h2 class="s-heading">Named for a Hero.<br>Built for the Future.</h2>
+    <div class="s-rule center"></div>
+    <p class="heritage-body">
+      Bowie, Texas was named in honor of <strong>James "Jim" Bowie</strong> — frontiersman,
+      soldier, and hero of the Texas Revolution who stood firm until his last breath at the Alamo
+      on March 6, 1836. The town is home to the <em>World's Largest Bowie Knife</em> and
+      celebrates its deep heritage every year at <em>Jim Bowie Days</em>.<br><br>
+      Ranch VoVo carries that same spirit: the courage to build something lasting
+      on open land, the strength to see it through seasons of heat and cold, and the faith that
+      the work we do today will endure for those who come after us. The red Texas clay, the wide
+      North Texas sky, the prairie gold in the wildflowers — it's all right here on these 10.01 acres.
+    </p>
+    <div class="heritage-vals">
+      <span>Courage</span>
+      <span>Strength</span>
+      <span>Faith</span>
+      <span>Heritage</span>
+    </div>
+  </section>
+
+  <!-- ════ FOOTER ════ -->
+  <footer>
+    <svg class="footer-logo" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+      <defs>
+        <path id="tA2" d="M 35,200 A 165,165 0 0,1 365,200" fill="none"/>
+        <path id="bA2" d="M 48,200 A 152,152 0 0,0 352,200" fill="none"/>
+      </defs>
+      <circle cx="200" cy="200" r="193" fill="#2C1A08"/>
+      <circle cx="200" cy="200" r="185" fill="#E8D5A3"/>
+      <circle cx="200" cy="200" r="177" fill="none" stroke="#C4862A" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <circle cx="200" cy="200" r="170" fill="#F5EDD5"/>
+      <circle cx="200" cy="200" r="160" fill="none" stroke="#2C1A08" stroke-width="2"/>
+      <circle cx="200" cy="200" r="157" fill="#FAF3E0"/>
+      <text font-size="24" font-weight="bold" fill="#2C1A08" letter-spacing="4" dy="3">
+        <textPath href="#tA2" startOffset="50%" text-anchor="middle">★ RANCH VoVo ★</textPath>
+      </text>
+      <text font-size="13.5" fill="#8B2500" letter-spacing="2.5" dy="4">
+        <textPath href="#bA2" startOffset="50%" text-anchor="middle">BOWIE  ·  TEXAS  ·  EST. 2025</textPath>
+      </text>
+      <line x1="58"  y1="204" x2="148" y2="204" stroke="#C4862A" stroke-width="1.5"/>
+      <line x1="252" y1="204" x2="342" y2="204" stroke="#C4862A" stroke-width="1.5"/>
+      <polygon points="150,200 156,206 162,200 156,194" fill="#C4862A"/>
+      <polygon points="238,200 244,206 250,200 244,194" fill="#C4862A"/>
+      <polygon points="200,131 210,161 240,162 216,181 225,209 200,192 175,209 184,181 160,162 190,161"
+               fill="#C4862A" stroke="#8B2500" stroke-width="1.5"/>
+      <text x="200" y="232" text-anchor="middle" font-size="10" fill="#8B2500" letter-spacing="4" font-weight="bold">TRACT</text>
+      <text x="200" y="256" text-anchor="middle" font-size="30" fill="#2C1A08" font-weight="bold" letter-spacing="1">27</text>
+      <text x="200" y="320" text-anchor="middle" font-size="8.5" fill="#8B2500" letter-spacing="2.5">MONTAGUE COUNTY, TEXAS</text>
+    </svg>
+
+    <p class="footer-brand">Ranch VoVo</p>
+    <p class="footer-tagline">Courage · Strength · Faith</p>
+
+    <div class="footer-cols">
+      <div class="fc">
+        <h5>Owner</h5>
+        <p>Family Pavesi</p>
+        <p>Tract 27</p>
+        <p>Bowie, TX</p>
+      </div>
+      <div class="fc">
+        <h5>Contractor</h5>
+        <p>Brandon Hoffman</p>
+        <p>Bowie, TX</p>
+        <a href="tel:9402552562">(940) 255-2562</a>
+      </div>
+      <div class="fc">
+        <h5>Location</h5>
+        <p>Montague County, Texas</p>
+        <p>10.01 Acres · Est. 2025</p>
+      </div>
+      <div class="fc">
+        <h5>Follow Us</h5>
+        <a href="https://www.youtube.com/@ranchvovo" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.instagram.com/ranch_vovo/" target="_blank" rel="noopener">Instagram</a>
+        <a href="mailto:ranchvovopms@gmail.com">ranchvovopms@gmail.com</a>
+      </div>
+      <div class="fc">
+        <h5>Plans</h5>
+        <a href="barn_floor_plan.html">Floor Plan (SVG)</a>
+        <a href="barn_3d.html">3D Model (Three.js)</a>
+        <a href="brand/brand_guide.html">Brand Guide</a>
+      </div>
+      <div class="fc">
+        <h5>Useful Links</h5>
+        <a href="fire_and_links.html">Fire Rules</a>
+        <a href="https://www.co.montague.tx.us/" target="_blank" rel="noopener">Montague County</a>
+        <a href="https://tpwd.texas.gov/" target="_blank" rel="noopener">Texas Parks and Wildlife</a>
+        <a href="https://agrilifeextension.tamu.edu/counties/montague-county/" target="_blank" rel="noopener">Texas A&amp;M AgriLife</a>
+        <a href="https://mycpa.cpa.state.tx.us/regagexsearch/RegAgexSearch.do" target="_blank" rel="noopener">Ag/Timber Registration</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      Ranch VoVo &nbsp;·&nbsp; Tract 27 &nbsp;·&nbsp; Bowie, TX
+    </div>
+  </footer>
+
+<script>
+(function () {
+  var b = document.querySelector('.nav-toggle'), m = document.getElementById('menu');
+  function set(open) {
+    m.classList.toggle('open', open);
+    b.setAttribute('aria-expanded', open);
+    b.textContent = open ? 'Close' : 'Menu';
+  }
+  b.addEventListener('click', function () { set(!m.classList.contains('open')); });
+  m.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+})();
+
+// Videos play in the page when the site is online. YouTube blocks its player
+// on pages opened as a local file, so there the link opens YouTube instead.
+if (/^https?:$/.test(location.protocol)) {
+  var music = null, player = null, YT = 'https://www.youtube-nocookie.com';
+  // Windy videos play without their own sound, and our own music follows them.
+  window.addEventListener('message', function (e) {
+    if (e.origin !== YT || !player || !music || e.source !== player.contentWindow) return;
+    var m; try { m = JSON.parse(e.data); } catch (x) { return; }
+    var state = m.event === 'onStateChange' ? m.info : m.info && m.info.playerState;
+    if (state === 1) music.play().catch(function () {});
+    if (state === 0 || state === 2) music.pause();
+    if (state === 0) music.currentTime = 0;
+  });
+  document.querySelectorAll('.vid').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      var d = document.createElement('div'), f = document.createElement('iframe');
+      d.className = 'vid';
+      var quiet = a.dataset.music;
+      if (music) music.pause();
+      if (player) player.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":[]}', YT);
+      music = quiet ? document.getElementById(quiet) : null; player = null;
+      f.src = YT + '/embed/' + a.dataset.id + '?autoplay=1&playsinline=1&rel=0' +
+        (quiet ? '&mute=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin) : '');
+      if (quiet) {
+        player = f; music.currentTime = 0; music.play().catch(function () {});
+        f.addEventListener('load', function () {
+          f.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}', YT);
+          f.contentWindow.postMessage('{"event":"command","func":"addEventListener","args":["onStateChange"],"id":1,"channel":"widget"}', YT);
+        });
+      }
+      f.title = a.getAttribute('aria-label').replace('Play video', 'Ranch VoVo video');
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      d.appendChild(f);
+      a.replaceWith(d);
+      f.focus();
+    });
+  });
+}
+</script>
+<script>
+// Instagram videos load after the rest of the page, so the page stays fast.
+setTimeout(function () {
+  document.querySelectorAll('iframe[data-src]').forEach(function (f) { f.src = f.dataset.src; });
+}, 1200);
+</script>
+</body>
+</html>

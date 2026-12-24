@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ranch VoVo — Brand Guide</title>
+<meta name="description" content="Logo, colors and style of Ranch VoVo.">
+<link rel="icon" type="image/svg+xml" href="../brand/logo.svg">
+<meta property="og:title" content="Ranch VoVo — Brand Guide">
+<meta property="og:description" content="Logo, colors and style of Ranch VoVo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ranchvovo.github.io/brand/brand_guide.html">
+<meta property="og:image" content="https://ranchvovo.github.io/photos/web/barn_and_well_house.jpg">
+<meta name="twitter:card" content="summary_large_image">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Open+Sans:wght@300;400;600&display=swap');
+
+    :root {
+      --bowie-red:    #8B2500;
+      --prairie-gold: #C4862A;
+      --big-sky:      #1B3D6E;
+      --leather:      #2C1A08;
+      --bone:         #E8D5A3;
+      --clay-red:     #B5462C;
+      --sage-green:   #4A6741;
+      --concrete:     #9A9280;
+      --wheat:        #D4B870;
+      --iron:         #1A1A1A;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #F5EDD5;
+      font-family: 'Open Sans', 'Arial', sans-serif;
+      color: #2C1A08;
+      line-height: 1.7;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(160deg, #1a0800 0%, #2C1A08 40%, #4a2a10 70%, #8B2500 100%);
+      padding: 80px 40px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C4862A' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.4;
+    }
+    .hero-logo {
+      position: relative;
+      display: inline-block;
+      filter: drop-shadow(0 8px 24px rgba(0,0,0,0.6));
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: #E8D5A3;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+      margin-bottom: 8px;
+    }
+    .hero .tagline {
+      color: #C4862A;
+      font-size: 1rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-weight: 300;
+    }
+    .hero .location {
+      margin-top: 14px;
+      color: #a08060;
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+    }
+
+    /* ── SECTION ── */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 60px 40px;
+    }
+    .section-divider {
+      text-align: center;
+      padding: 16px 0;
+      background: #2C1A08;
+    }
+    .section-divider span {
+      color: #C4862A;
+      font-size: 1.5rem;
+      letter-spacing: 8px;
+    }
+    h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.9rem;
+      color: #8B2500;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+      border-bottom: 2px solid #C4862A;
+      padding-bottom: 8px;
+    }
+    .section-sub {
+      color: #7a5a3a;
+      font-size: 0.9rem;
+      margin-bottom: 36px;
+      letter-spacing: 1px;
+    }
+
+    /* ── LOGO SECTION ── */
+    .logo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .logo-card {
+      border-radius: 8px;
+      padding: 40px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .logo-card.dark  { background: #2C1A08; }
+    .logo-card.light { background: #F5EDD5; border: 2px solid #C4862A; }
+    .logo-card.red   { background: #8B2500; }
+    .logo-card span {
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #9a7a50;
+    }
+    .logo-card.dark span, .logo-card.red span { color: #a08060; }
+
+    /* ── COLORS ── */
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .color-card {
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+    .color-swatch {
+      height: 100px;
+      position: relative;
+    }
+    .color-swatch::after {
+      content: attr(data-hex);
+      position: absolute;
+      bottom: 8px; right: 10px;
+      font-size: 0.75rem;
+      font-family: monospace;
+      color: rgba(255,255,255,0.85);
+      background: rgba(0,0,0,0.3);
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+    .color-info {
+      background: white;
+      padding: 12px 14px;
+    }
+    .color-info .name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #2C1A08;
+      margin-bottom: 4px;
+    }
+    .color-info .desc {
+      font-size: 0.78rem;
+      color: #7a6a5a;
+      margin-bottom: 4px;
+    }
+    .color-info .use {
+      font-size: 0.72rem;
+      color: #9a8a70;
+      font-style: italic;
+    }
+
+    /* ── TYPOGRAPHY ── */
+    .type-samples {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .type-row {
+      background: white;
+      padding: 24px 28px;
+      border-radius: 8px;
+      border-left: 4px solid #C4862A;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .type-label {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      color: #9a7a50;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .type-preview-h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: #2C1A08;
+      letter-spacing: 3px;
+    }
+    .type-preview-h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #8B2500;
+      letter-spacing: 2px;
+    }
+    .type-preview-body {
+      font-size: 1rem;
+      color: #4a3a2a;
+      max-width: 500px;
+    }
+    .type-preview-accent {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.1rem;
+      color: #C4862A;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .type-preview-small {
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      color: #7a6a5a;
+      text-transform: uppercase;
+    }
+
+    /* ── BRAND STORY ── */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    @media (max-width: 700px) { .story-grid { grid-template-columns: 1fr; } }
+    .story-text {
+      font-size: 1rem;
+      color: #4a3a2a;
+      line-height: 1.9;
+    }
+    .story-text p { margin-bottom: 16px; }
+    .story-text strong { color: #8B2500; }
+    .story-callout {
+      background: #2C1A08;
+      color: #E8D5A3;
+      padding: 32px;
+      border-radius: 8px;
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .story-callout blockquote {
+      font-size: 1.3rem;
+      font-style: italic;
+      line-height: 1.8;
+      color: #C4862A;
+      margin-bottom: 16px;
+      border-left: 3px solid #C4862A;
+      padding-left: 16px;
+    }
+    .story-callout cite {
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      color: #9a7a50;
+      display: block;
+    }
+
+    /* ── PHOTOS ── */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .photo-card {
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      border: 2px solid #C4862A;
+    }
+    .photo-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-card .photo-cap {
+      background: #2C1A08;
+      color: #E8D5A3;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+    }
+    .photo-card .photo-cap span {
+      display: block;
+      color: #9a7a50;
+      font-size: 0.72rem;
+      margin-top: 2px;
+    }
+
+    /* ── VALUES ── */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .value-card {
+      background: #2C1A08;
+      color: #E8D5A3;
+      padding: 28px 20px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .value-icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .value-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.1rem;
+      color: #C4862A;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+    .value-desc { font-size: 0.82rem; color: #b09070; line-height: 1.6; }
+
+    /* ── USAGE ── */
+    .usage-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 600px) { .usage-grid { grid-template-columns: 1fr; } }
+    .do-card { border-left: 4px solid #4A6741; background: #f0f8f0; padding: 20px; border-radius: 0 8px 8px 0; }
+    .dont-card { border-left: 4px solid #8B2500; background: #fdf0ee; padding: 20px; border-radius: 0 8px 8px 0; }
+    .do-card h4 { color: #4A6741; margin-bottom: 12px; letter-spacing: 1px; }
+    .dont-card h4 { color: #8B2500; margin-bottom: 12px; letter-spacing: 1px; }
+    ul { padding-left: 18px; }
+    li { font-size: 0.88rem; margin-bottom: 6px; color: #4a3a2a; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1a0800;
+      padding: 40px;
+      text-align: center;
+      color: #6a4a2a;
+      font-size: 0.82rem;
+      letter-spacing: 2px;
+    }
+    footer strong { color: #C4862A; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════ -->
+<div class="hero">
+  <div class="hero-logo">
+    <!-- Logo inline SVG (same as logo.svg) -->
+    <svg viewBox="0 0 400 400" width="220" height="220" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif">
+      <defs>
+        <path id="topArc2" d="M 35,200 A 165,165 0 0,1 365,200" fill="none"/>
+        <path id="botArc2" d="M 48,200 A 152,152 0 0,0 352,200" fill="none"/>
+      </defs>
+      <circle cx="200" cy="200" r="193" fill="#2C1A08"/>
+      <circle cx="200" cy="200" r="185" fill="#E8D5A3"/>
+      <circle cx="200" cy="200" r="177" fill="none" stroke="#C4862A" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <circle cx="200" cy="200" r="170" fill="#F5EDD5"/>
+      <circle cx="200" cy="200" r="160" fill="none" stroke="#2C1A08" stroke-width="2"/>
+      <circle cx="200" cy="200" r="157" fill="#FAF3E0"/>
+      <g stroke="#C4862A" stroke-width="1.5" opacity="0.6">
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(0   200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(10  200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(20  200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(30  200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(40  200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(50  200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(60  200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(70  200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(80  200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(90  200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(100 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(110 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(120 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(130 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(140 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(150 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(160 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(170 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(180 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(190 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(200 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(210 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(220 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(230 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(240 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(250 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(260 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(270 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(280 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(290 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(300 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(310 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(320 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(330 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(340 200 200)"/>
+        <line x1="200" y1="8" x2="200" y2="18" transform="rotate(350 200 200)"/>
+      </g>
+      <text font-size="24" font-weight="bold" fill="#2C1A08" letter-spacing="4" dy="3">
+        <textPath href="#topArc2" startOffset="50%" text-anchor="middle">★ RANCH VoVo ★</textPath>
+      </text>
+      <text font-size="13.5" fill="#8B2500" letter-spacing="2.5" dy="4">
+        <textPath href="#botArc2" startOffset="50%" text-anchor="middle">BOWIE  ·  TEXAS  ·  EST. 2025</textPath>
+      </text>
+      <line x1="58" y1="204" x2="148" y2="204" stroke="#C4862A" stroke-width="1.5"/>
+      <line x1="58" y1="200" x2="148" y2="200" stroke="#2C1A08" stroke-width="0.8"/>
+      <line x1="252" y1="204" x2="342" y2="204" stroke="#C4862A" stroke-width="1.5"/>
+      <line x1="252" y1="200" x2="342" y2="200" stroke="#2C1A08" stroke-width="0.8"/>
+      <polygon points="150,200 156,206 162,200 156,194" fill="#C4862A"/>
+      <polygon points="238,200 244,206 250,200 244,194" fill="#C4862A"/>
+      <polygon points="200,131 210,161 240,162 216,181 225,209 200,192 175,209 184,181 160,162 190,161"
+        fill="#C4862A" stroke="#8B2500" stroke-width="1.5"/>
+      <text x="200" y="232" text-anchor="middle" font-size="10" fill="#8B2500" letter-spacing="4" font-weight="bold">TRACT</text>
+      <text x="200" y="256" text-anchor="middle" font-size="30" fill="#2C1A08" font-weight="bold" letter-spacing="1">27</text>
+      <g transform="translate(200, 288) scale(0.78)">
+        <path d="M -42,5 L -42,-5 L 5,-15 L 42,-8 L 52,0 L 42,8 L 5,15 Z" fill="#7a8898" stroke="#4a5860" stroke-width="0.8"/>
+        <line x1="-28" y1="-3" x2="36" y2="-3" stroke="#9ab0b8" stroke-width="1.5" opacity="0.7"/>
+        <rect x="-48" y="-18" width="7" height="36" fill="#5a3a1a" rx="1"/>
+        <path d="M -82,9 Q -92,6 -92,0 Q -92,-6 -82,-9 L -48,-9 L -48,9 Z" fill="#3a1a08" stroke="#5a3010" stroke-width="0.8"/>
+        <line x1="-82" y1="-5" x2="-49" y2="-5" stroke="#6a3a18" stroke-width="1" opacity="0.6"/>
+        <line x1="-82" y1="0"  x2="-49" y2="0"  stroke="#6a3a18" stroke-width="1" opacity="0.6"/>
+        <line x1="-82" y1="5"  x2="-49" y2="5"  stroke="#6a3a18" stroke-width="1" opacity="0.6"/>
+        <ellipse cx="-84" cy="0" rx="9" ry="11" fill="#4a2810" stroke="#2a1008" stroke-width="0.8"/>
+      </g>
+      <text x="200" y="320" text-anchor="middle" font-size="8.5" fill="#8B2500" letter-spacing="2.5">MONTAGUE COUNTY, TEXAS</text>
+    </svg>
+  </div>
+  <h1>Ranch VoVo</h1>
+  <p class="tagline">Courage · Strength · Faith</p>
+  <p class="location">Tract 27 · Bowie, Texas · Montague County · Est. 2025</p>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     BRAND STORY
+══════════════════════════════════════════════ -->
+<div class="section-divider"><span>✦ ── ✦ ── ✦</span></div>
+<section>
+  <h2>Brand Story</h2>
+  <p class="section-sub">Where the land and the legend meet</p>
+  <div class="story-grid">
+    <div class="story-text">
+      <p>
+        <strong>Ranch VoVo</strong> sits on 10.01 acres of raw North Texas prairie in
+        Montague County — the same red-clay, wide-sky country that shaped one of America's
+        greatest frontier legends.
+      </p>
+      <p>
+        <strong>Bowie, Texas</strong> was named after <strong>James "Jim" Bowie</strong>, the
+        Texas Revolution hero whose name is synonymous with courage, strength, and faith —
+        the three values that define everything built here. The town is home to the
+        <em>World's Largest Bowie Knife</em> and celebrates its heritage every year at
+        <em>Jim Bowie Days</em>.
+      </p>
+      <p>
+        Tract 27 is near Bowie, Texas. A fresh concrete slab was poured in 2025, the foundation
+        of a new <strong>30×40×12 Shop / Barndominium</strong> with a covered front and side, 45×60 under one roof
+        — built to last generations on the North Texas plain.
+      </p>
+      <p>
+        The brand draws its palette from the land itself: the deep red of Texas clay soil,
+        the gold of prairie wheat, the wide blue of the North Texas sky, and the warm
+        bone-white of limestone and longhorn.
+      </p>
+    </div>
+    <div class="story-callout">
+      <blockquote>
+        "The name Bowie was chosen for the spirit of courage, strength, and faith
+        he represented — values that still define this corner of North Texas."
+      </blockquote>
+      <cite>— Bowie TX Chamber of Commerce</cite>
+      <br><br>
+      <div style="border-top:1px solid #5a3a1a; padding-top:16px; font-size:0.85rem; color:#b09070;">
+        <div style="margin-bottom:6px;"><span style="color:#C4862A;">Tract:</span> 27</div>
+        <div style="margin-bottom:6px;"><span style="color:#C4862A;">Area:</span> 10.01 Acres</div>
+        <div style="margin-bottom:6px;"><span style="color:#C4862A;">County:</span> Montague County, Texas</div>
+        <div style="margin-bottom:6px;"><span style="color:#C4862A;">Contractor:</span> Brandon Hoffman</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     LOGO SECTION
+══════════════════════════════════════════════ -->
+<div class="section-divider"><span>✦ ── ✦ ── ✦</span></div>
+<section>
+  <h2>Logo</h2>
+  <p class="section-sub">Circular badge seal — Jim Bowie knife · Texas star · Tract 27</p>
+  <div class="logo-grid">
+    <div class="logo-card dark">
+      <img src="logo.svg" width="200" height="200" alt="Ranch VoVo logo on dark"/>
+      <span>Primary — Dark Background</span>
+    </div>
+    <div class="logo-card light">
+      <img src="logo.svg" width="200" height="200" alt="Ranch VoVo logo on light"/>
+      <span>Primary — Light Background</span>
+    </div>
+    <div class="logo-card red">
+      <img src="logo.svg" width="200" height="200" alt="Ranch VoVo logo on red"/>
+      <span>On Bowie Red</span>
+    </div>
+  </div>
+  <div style="margin-top:28px; background:#fff; padding:20px 24px; border-radius:8px; border:1px solid #e0d0b8;">
+    <p style="font-size:0.85rem; color:#6a5a4a; line-height:1.8;">
+      <strong style="color:#8B2500;">Logo elements:</strong>
+      The circular badge references the official seals of Montague County and the tradition of
+      Texas ranch branding. The <strong>Jim Bowie knife</strong> silhouette honors the town's
+      most famous namesake. The <strong>Texas Lone Star</strong> in Prairie Gold anchors the
+      identity. Decorative tick-marks around the outer ring evoke a branding iron's circular
+      stamp. The font is a classic serif — rugged, authoritative, timeless.
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     WORDMARK
+══════════════════════════════════════════════ -->
+<div class="section-divider"><span>✦ ── ✦ ── ✦</span></div>
+<section>
+  <h2>Wordmark</h2>
+  <p class="section-sub">Taken from the sign over the front gate</p>
+  <img src="wordmark.svg" alt="Ranch VoVo wordmark with two stars on each side" style="display:block; width:100%; max-width:640px; margin:0 auto 20px;"/>
+  <p style="font-size:0.9rem; color:#5a4030; line-height:1.8; max-width:640px; margin:0 auto;">Use the wordmark where space is wide and short: page headers, signs, trailers and caps. Use the round badge where space is square.</p>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     COLOR PALETTE
+══════════════════════════════════════════════ -->
+<div class="section-divider"><span>✦ ── ✦ ── ✦</span></div>
+<section>
+  <h2>Color Palette</h2>
+  <p class="section-sub">Drawn from the land, sky, and heritage of Bowie, North Texas</p>
+  <div class="color-grid">
+
+    <div class="color-card">
+      <div class="color-swatch" style="background:#8B2500;" data-hex="#8B2500"></div>
+      <div class="color-info">
+        <div class="name">Bowie Red</div>
+        <div class="desc">#8B2500 · RGB(139,37,0)</div>
+        <div class="use">Primary brand color · Heritage · Passion</div>
+      </div>
+    </div>
+
+    <div class="color-card">
+      <div class="color-swatch" style="background:#C4862A;" data-hex="#C4862A"></div>
+      <div class="color-info">
+        <div class="name">Prairie Gold</div>
+        <div class="desc">#C4862A · RGB(196,134,42)</div>
+        <div class="use">Accents · Stars · Dividers · CTAs</div>
+      </div>
+    </div>
+
+    <div class="color-card">
+      <div class="color-swatch" style="background:#2C1A08;" data-hex="#2C1A08"></div>
+      <div class="color-info">
+        <div class="name">Leather Brown</div>
+        <div class="desc">#2C1A08 · RGB(44,26,8)</div>
+        <div class="use">Primary text · Borders · Backgrounds</div>
+      </div>
+    </div>
+
+    <div class="color-card">
+      <div class="color-swatch" style="background:#E8D5A3;" data-hex="#E8D5A3"></div>
+      <div class="color-info">
+        <div class="name">Bone White</div>
+        <div class="desc">#E8D5A3 · RGB(232,213,163)</div>
+        <div class="use">Page backgrounds · Logo ring fill</div>
+      </div>
+    </div>
+
+    <div class="color-card">
+      <div class="color-swatch" style="background:#B5462C;" data-hex="#B5462C"></div>
+      <div class="color-info">
+        <div class="name">Texas Clay</div>
+        <div class="desc">#B5462C · RGB(181,70,44)</div>
+        <div class="use">From the red dirt of Tract 27 · Warmth</div>
+      </div>
+    </div>
+
+    <div class="color-card">
+      <div class="color-swatch" style="background:#1B3D6E;" data-hex="#1B3D6E"></div>
+      <div class="color-info">
+        <div class="name">Big Sky Blue</div>
+        <div class="desc">#1B3D6E · RGB(27,61,110)</div>
+        <div class="use">North Texas wide sky · Cool contrast</div>
+      </div>
+    </div>
+
+    <div class="color-card">
+      <div class="color-swatch" style="background:#4A6741;" data-hex="#4A6741"></div>
+      <div class="color-info">
+        <div class="name">Cedar Sage</div>
+        <div class="desc">#4A6741 · RGB(74,103,65)</div>
+        <div class="use">Prairie grass · Nature · "Do" indicators</div>
+      </div>
+    </div>
+
+    <div class="color-card">
+      <div class="color-swatch" style="background:#9A9280;" data-hex="#9A9280"></div>
+      <div class="color-info">
+        <div class="name">Fresh Concrete</div>
+        <div class="desc">#9A9280 · RGB(154,146,128)</div>
+        <div class="use">From the new slab · Neutral tones</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"><span>✦ ── ✦ ── ✦</span></div>
+<section>
+  <h2>Color Pairings</h2>
+  <p class="section-sub">Combinations that stay easy to read</p>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px;">
+    <div style="background:#2C1A08; color:#E8D5A3; padding:26px 22px; border:1px solid #c9b48a;"><div style="font-family:'Playfair Display',Georgia,serif; font-size:1.3rem; font-weight:700; margin-bottom:6px;">Ranch VoVo</div><div style="font-size:0.88rem; line-height:1.6;">Bone White on Leather Brown<br>Headers, footers, signs</div></div>
+    <div style="background:#8B2500; color:#F5EDD5; padding:26px 22px; border:1px solid #c9b48a;"><div style="font-family:'Playfair Display',Georgia,serif; font-size:1.3rem; font-weight:700; margin-bottom:6px;">Ranch VoVo</div><div style="font-size:0.88rem; line-height:1.6;">Parchment on Bowie Red<br>Buttons, banners</div></div>
+    <div style="background:#F5EDD5; color:#2C1A08; padding:26px 22px; border:1px solid #c9b48a;"><div style="font-family:'Playfair Display',Georgia,serif; font-size:1.3rem; font-weight:700; margin-bottom:6px;">Ranch VoVo</div><div style="font-size:0.88rem; line-height:1.6;">Leather Brown on Parchment<br>Everyday reading text</div></div>
+    <div style="background:#2C1A08; color:#C4862A; padding:26px 22px; border:1px solid #c9b48a;"><div style="font-family:'Playfair Display',Georgia,serif; font-size:1.3rem; font-weight:700; margin-bottom:6px;">Ranch VoVo</div><div style="font-size:0.88rem; line-height:1.6;">Prairie Gold on Leather Brown<br>Large headings, accents</div></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     TYPOGRAPHY
+══════════════════════════════════════════════ -->
+<div class="section-divider"><span>✦ ── ✦ ── ✦</span></div>
+<section>
+  <h2>Typography</h2>
+  <p class="section-sub">Playfair Display for headings · Open Sans / Arial for body text</p>
+  <div class="type-samples">
+    <div class="type-row">
+      <div class="type-label">H1 · Playfair Display Black · 2.5rem · Letter-spacing 3px</div>
+      <div class="type-preview-h1">Ranch VoVo</div>
+    </div>
+    <div class="type-row">
+      <div class="type-label">H2 · Playfair Display Bold · 1.5rem · Bowie Red</div>
+      <div class="type-preview-h2">Shop / Barndominium — Tract 27</div>
+    </div>
+    <div class="type-row">
+      <div class="type-label">Accent · Playfair Display Italic · 1.1rem · Prairie Gold · All Caps</div>
+      <div class="type-preview-accent">Courage · Strength · Faith</div>
+    </div>
+    <div class="type-row">
+      <div class="type-label">Body · Open Sans Regular · 1rem · Leather Brown</div>
+      <div class="type-preview-body">
+        Built on 10.01 acres of North Texas prairie in Montague County, Ranch VoVo
+        honors the frontier legacy of Bowie, Texas. The new 30×40×12 barndominium stands
+        on a freshly poured concrete slab — built to last generations.
+      </div>
+    </div>
+    <div class="type-row">
+      <div class="type-label">Label / Caption · Open Sans · 0.8rem · All Caps · Letter-spacing 3px</div>
+      <div class="type-preview-small">Montague County, Texas · Est. 2025 · Tract 27</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     BRAND VALUES
+══════════════════════════════════════════════ -->
+<div class="section-divider"><span>✦ ── ✦ ── ✦</span></div>
+<section>
+  <h2>Brand Values</h2>
+  <p class="section-sub">The spirit of Jim Bowie — the soul of North Texas</p>
+  <div class="values-grid">
+    <div class="value-card">
+      <div class="value-icon">⚔️</div>
+      <div class="value-title">Courage</div>
+      <div class="value-desc">Named after Jim Bowie — a man who stood firm at the Alamo. This ranch is built with that same bold spirit.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🌾</div>
+      <div class="value-title">Strength</div>
+      <div class="value-desc">North Texas ranch land is tough country. Steel buildings, red-clay soil, and wide-open skies demand resilience.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">★</div>
+      <div class="value-title">Faith</div>
+      <div class="value-desc">The Lone Star symbolizes the faith of those who built Texas — one acre, one slab, one beam at a time.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🤠</div>
+      <div class="value-title">Heritage</div>
+      <div class="value-desc">Honoring the Chisholm Trail, the Fort Worth & Denver Railway, and the ranching tradition of Montague County.</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"><span>✦ ── ✦ ── ✦</span></div>
+<section>
+  <h2>Voice &amp; Photos</h2>
+  <p class="section-sub">How Ranch VoVo sounds and looks</p>
+  <div style="font-size:0.95rem; color:#4a3020; line-height:1.85; max-width:760px;">
+    <p style="margin-bottom:14px;"><strong style="color:#8B2500;">Voice:</strong> warm, plain and proud of the work. Short sentences. Say what happened and when: "Concrete by floodlight."</p>
+    <p style="margin-bottom:14px;"><strong style="color:#8B2500;">Photos:</strong> real pictures of the land and the build, in natural light, shown in date order. Wide sky, red clay, white fence.</p>
+    <p><strong style="color:#8B2500;">Keep out:</strong> prices, invoices and private paperwork.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     PHOTOS
+══════════════════════════════════════════════ -->
+<div class="section-divider"><span>✦ ── ✦ ── ✦</span></div>
+<section>
+  <h2>Property Photos</h2>
+  <p class="section-sub">Ranch VoVo — Tract 27 · Bowie, Texas</p>
+  <div class="photo-grid">
+    <div class="photo-card">
+      <img src="../photos/tract27_new_concrete_slab.jpg" alt="New concrete slab poured at Tract 27"/>
+      <div class="photo-cap">
+        New Concrete Slab
+        <span>Foundation for the 30×40×12 Shop / Barndominium · 2025</span>
+      </div>
+    </div>
+    <div class="photo-card">
+      <img src="../photos/tract27_floor_plan_sketch.jpg" alt="Hand-drawn floor plan sketch"/>
+      <div class="photo-cap">
+        Floor Plan Sketch
+        <span>Owner's hand-drawn layout with bathroom, dimensions & road orientation</span>
+      </div>
+    </div>
+    <div class="photo-card">
+      <img src="../photos/web/gate_with_flags.jpg" alt="The Ranch VoVo gate with flags, and the barn behind it"/>
+      <div class="photo-cap">
+        The Gate — Ranch VoVo
+        <span>Tract 27 · 10.01 Acres · Montague County, TX</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     USAGE GUIDELINES
+══════════════════════════════════════════════ -->
+<div class="section-divider"><span>✦ ── ✦ ── ✦</span></div>
+<section>
+  <h2>Usage Guidelines</h2>
+  <p class="section-sub">Keeping the brand consistent and authentic</p>
+  <div class="usage-grid">
+    <div class="do-card">
+      <h4>✓ DO</h4>
+      <ul>
+        <li>Write the name as "Ranch VoVo", with two capital Vs</li>
+        <li>Use Playfair Display for all headings</li>
+        <li>Use Bowie Red (#8B2500) as the primary brand color</li>
+        <li>Use Prairie Gold (#C4862A) for accent lines, stars, and highlights</li>
+        <li>Always show the logo on dark, bone, or red backgrounds only</li>
+        <li>Maintain the circular badge shape and all internal elements</li>
+        <li>Use uppercase with letter-spacing for captions and labels</li>
+        <li>Reference "Tract 27", "Bowie, Texas", "Montague County" for location</li>
+        <li>Keep western / ranch aesthetic in photography and illustrations</li>
+      </ul>
+    </div>
+    <div class="dont-card">
+      <h4>✗ DON'T</h4>
+      <ul>
+        <li>Don't stretch or distort the logo</li>
+        <li>Don't use the logo on busy photographic backgrounds without a clear field</li>
+        <li>Don't use bright neon or pastel colors from outside the palette</li>
+        <li>Don't use sans-serif fonts for formal headings or signage</li>
+        <li>Don't remove the Bowie knife, star, or "TRACT 27" from the badge</li>
+        <li>Don't use the logo smaller than 80px diameter</li>
+        <li>Don't mix too many colors — stick to 2-3 palette colors per composition</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════ -->
+<div class="section-divider"><span>✦ ── ✦ ── ✦</span></div>
+<footer>
+  <p style="font-size:1.1rem; color:#C4862A; letter-spacing:3px; margin-bottom:8px;">RANCH VoVo · TRACT 27</p>
+  <p>Bowie, Texas · Montague County · <strong>Est. 2025</strong></p>
+  <p style="margin-top:8px;">Owner: <strong>Family Pavesi</strong> &nbsp;·&nbsp; Contractor: <strong>Brandon Hoffman</strong> · (940) 255-2562</p>
+  <p style="margin-top:8px; font-size:0.7rem; opacity:0.5;">Courage · Strength · Faith</p>
+</footer>
+
+<p style="text-align:center;padding:28px 16px;background:#1a0e00;margin:0"><a href="../index.html" style="color:#c8923a;text-decoration:none;font-size:0.95rem;letter-spacing:1px;border:1px solid #8B6914;padding:10px 18px;border-radius:3px;display:inline-block">Back to Ranch VoVo</a></p>
+</body>
+</html>
