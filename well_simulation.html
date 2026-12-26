@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drilling Our Well · Ranch VoVo</title>
+<meta name="description" content="Watch our well go 240 feet down to water, and see how much deeper the oil is.">
+<link rel="icon" type="image/svg+xml" href="brand/logo.svg">
+<meta property="og:title" content="Drilling Our Well · Ranch VoVo">
+<meta property="og:description" content="Watch our well go 240 feet down to water, and see how much deeper the oil is.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ranchvovo.github.io/well_simulation.html">
+<meta property="og:image" content="https://ranchvovo.github.io/photos/web/barn_and_well_house.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#8B2500;--gold:#C4862A;--brown:#2C1A08;--bone:#E8D5A3;--dark:#1a0e00;--parch:#F5EDD5;--text:#4a3020}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:'Open Sans',sans-serif;background:var(--parch);color:var(--text);line-height:1.7}
+a{color:var(--red)}
+nav{position:sticky;top:0;z-index:1000;background:var(--dark);display:flex;align-items:center;gap:24px;padding:16px 32px;overflow-x:auto;white-space:nowrap}
+nav a{color:#cdbb8e;text-decoration:none;font-size:.88rem}nav a:hover{color:#fff}
+nav a.b{font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem;color:var(--gold);margin-right:auto}
+.w{max-width:1100px;margin:0 auto}
+h1,h2{font-family:'Playfair Display',serif;line-height:1.2}
+.sim{background:var(--dark);color:var(--parch);padding:36px 32px 44px}
+h1{font-size:clamp(1.9rem,5vw,3rem);color:var(--bone);margin-bottom:8px}
+.sim .in{max-width:640px;margin-bottom:20px}
+.stage{position:relative}
+canvas{display:block;width:100%;height:min(70vh,640px);min-height:440px;background:#5b3a1e}
+.depth{position:absolute;left:14px;top:12px;background:rgba(26,14,0,.86);padding:8px 14px 10px;pointer-events:none}
+.depth span{display:block;font-size:.8rem;color:#e6d7ae}
+.depth b{font-family:'Playfair Display',serif;font-size:1.9rem;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
+.say{min-height:3.5em;margin:14px 0 10px;font-size:1.05rem;max-width:720px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 .92rem 'Open Sans',sans-serif;min-height:44px;padding:0 18px;border:1px solid var(--gold);background:transparent;color:var(--bone);cursor:pointer}
+button:hover{background:#33200b}button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#play{background:var(--red);border-color:var(--red);color:#fff;min-width:112px}#play:hover{background:#a33205}
+input[type=range]{width:100%;height:36px;accent-color:var(--gold);margin-top:6px}
+section{padding:64px 32px}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);color:var(--brown);margin-bottom:12px}
+.two{display:grid;grid-template-columns:3fr 2fr;gap:48px;align-items:start}
+table{width:100%;border-collapse:collapse;margin:18px 0}
+th,td{text-align:left;padding:12px 10px 12px 0;border-bottom:1px solid #d3c396;vertical-align:top}
+td:last-child,th:last-child{text-align:right;white-space:nowrap;padding-right:0}
+th{color:var(--red)}
+.src{font-size:.88rem;color:#6b5540;margin-top:16px}
+video{display:block;width:100%;max-height:520px;background:#000}
+figcaption{font-size:.92rem;margin-top:8px}
+footer{background:var(--dark);color:#cdbb8e;padding:36px 32px;font-size:.88rem}footer a{color:var(--gold)}
+@media(max-width:760px){.two{grid-template-columns:1fr;gap:36px}section{padding:48px 18px}.sim{padding:24px 18px 32px}nav{padding:14px 18px;gap:18px}.ctl button{flex:1 1 40%;padding:0 8px}canvas{height:58vh}.depth{position:static;display:flex;align-items:baseline;justify-content:space-between;padding:6px 12px}.depth span{font-size:.92rem}}
+</style>
+</head>
+<body>
+<nav><a class="b" href="index.html">Ranch VoVo</a><a href="#sim">Simulation</a><a href="#numbers">Water and oil</a><a href="index.html#videos">Videos</a></nav>
+
+<div class="sim" id="sim"><div class="w">
+<h1>240 Feet Down to Water</h1>
+<p class="in">Watch our well being drilled, see the water arrive, then find out how much deeper the oil is.</p>
+<div class="stage">
+<canvas id="c" role="img" aria-label="Animation: a drilling rig goes down 240 feet, meets water, the water comes out at the surface, then the view zooms out to show oil about 7,500 feet down"></canvas>
+<div class="depth"><span id="dl">Drill depth</span><b id="dn">0 ft</b></div>
+</div>
+<p class="say" id="say" aria-live="polite"></p>
+<div class="ctl"><button id="play" type="button">Play</button><button type="button" data-t="0">Start drilling</button><button type="button" data-t="15.5">Meet the water</button><button type="button" data-t="29">Go to the oil</button></div>
+<input id="bar" type="range" min="0" max="46" step="0.05" value="0" aria-label="Move through the simulation">
+</div></div>
+
+<section id="numbers"><div class="w two">
+<div><h2>How deep is that?</h2>
+<p>Oil at 7,500 feet is about 31 times deeper than our water. That is roughly 1.4 miles straight down.</p>
+<table><tr><th>What you reach</th><th>Depth</th></tr>
+<tr><td>Water in our well, at 30 gallons a minute</td><td>240 ft</td></tr>
+<tr><td>The shallowest oil and gas in Montague County</td><td>about 800 ft</td></tr>
+<tr><td>The Barnett Shale, an oil layer under the county</td><td>about 7,500 ft</td></tr></table>
+<p>The oil depths are for Montague County, not for our land. We have not tested for oil here. Water is the treasure we were looking for!</p>
+<p class="src">The rock layers are drawn to explain the idea and were not measured at our well. The hole is drawn wider than it really is. Sources for the oil depths: <a href="https://www.twdb.texas.gov/publications/reports/numbered_reports/doc/R58/R58.pdf" target="_blank" rel="noopener">Texas Water Development Board, Report 58</a> (1967) and <a href="https://www.oilandgasinvestor.com/first-60-planned-barnett-shale-wells-producing-eog-1035841" target="_blank" rel="noopener">Oil and Gas Investor</a>, on a county well that reached the Barnett at 7,465 feet.</p></div>
+<figure><video src="photos/web/well_drilling.mp4" poster="photos/web/well_drilling.jpg" controls muted playsinline preload="none" aria-label="Water coming up as the well is drilled"></video><figcaption>The real moment: water coming up on March 31, 2026.</figcaption></figure>
+</div></section>
+<footer><div class="w"><a href="index.html">Back to Ranch VoVo</a></div></footer>
+
+<script>
+(function(){
+var c=document.getElementById('c'),g=c.getContext('2d'),W,H,dpr;
+var END=46,WATER=240,OIL=7500,t=0,on=false,last=0;
+var $=function(i){return document.getElementById(i)};
+function cl(v,a,b){return v<a?a:v>b?b:v}
+function seg(a,b){return cl((t-a)/(b-a),0,1)}
+function ease(x){return x*x*(3-2*x)}
+function rnd(n){var s=Math.sin(n*127.1+11.7)*43758.5453;return s-Math.floor(s)}
+// Rock layers: top, bottom, color, name. Drawn to explain, not measured.
+var L=[[0,3,'#4b3315','Topsoil'],[3,38,'#a04a28','Red clay'],[38,86,'#b9753f','Sandy clay'],[86,140,'#c99a5b','Sandstone'],[140,228,'#7d6a58','Clay and shale'],[228,262,'#d9bd7c','Water in the sand']];
+var cols=['#8d745a','#a58a62','#6f6257','#94795a','#b09a74','#776a60'];
+for(var d=262,i=0;d<7465;i++){var e=Math.min(7465,d+260+rnd(i+3)*420);if(7465-e<150)e=7465;L.push([d,e,cols[i%6],'']);d=e}
+L.push([7465,7900,'#2b2420','Barnett Shale']);L.push([7900,12000,'#8f8468','']);
+
+function size(){dpr=Math.min(2,window.devicePixelRatio||1);W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;draw()}
+var S,top0,X;                        // pixels per foot, depth at top of picture, hole position
+function y(d){return (d-top0)*S}
+function box(x,d,w,h,f){g.fillStyle=f;g.fillRect(X+x*S,y(d),w*S,h*S)}
+function poly(p,f){g.fillStyle=f;g.beginPath();p.forEach(function(q,i){g[i?'lineTo':'moveTo'](X+q[0]*S,y(q[1]))});g.closePath();g.fill()}
+function text(s,x,yy,o){o=o||{};g.font=(o.w||600)+' '+(o.s||14)+"px 'Open Sans',sans-serif";g.textAlign=o.a||'left';g.textBaseline='middle';
+ if(o.bg){var m=g.measureText(s).width,l=o.a==='right'?x-m:o.a==='center'?x-m/2:x;g.fillStyle=o.bg;g.fillRect(l-7,yy-12,m+14,24)}
+ g.fillStyle=o.c||'#fff';g.fillText(s,x,yy)}
+
+function rig(a){ if(a<=0)return; g.globalAlpha=a;
+ box(5,-6.2,24,2.2,'#6b6f68'); box(21,-11.5,8,6,'#d8d4c4'); box(24.5,-10.6,3.6,2.8,'#5f7f96'); box(8,-9.2,10,3,'#8a4a22');
+ [[9,0],[14,0],[26,0]].forEach(function(q){g.fillStyle='#1d1a17';g.beginPath();g.arc(X+q[0]*S,y(-2),2*S,0,7);g.fill();g.fillStyle='#8b8b84';g.beginPath();g.arc(X+q[0]*S,y(-2),.8*S,0,7);g.fill()});
+ box(4,-4,1,4,'#4c4f49');
+ g.strokeStyle='#5b5f58';g.lineWidth=Math.max(1,.5*S);g.beginPath();g.moveTo(X+2.2*S,y(-2));g.lineTo(X+2.2*S,y(-33));g.moveTo(X+5*S,y(-2));g.lineTo(X+5*S,y(-33));g.stroke();
+ g.lineWidth=Math.max(.7,.22*S);g.beginPath();for(var k=-30;k<-3;k+=4){g.moveTo(X+2.2*S,y(k));g.lineTo(X+5*S,y(k+4));g.moveTo(X+2.2*S,y(k));g.lineTo(X+5*S,y(k))}g.stroke();
+ box(-1.6,-33.6,7.2,1.1,'#5b5f58');
+ g.globalAlpha=1}
+function barn(a){ if(a<=0)return; g.globalAlpha=a;var o=W<600?16:26;
+ box(o,-12,32,12,'#aaa69a');for(var k=1;k<32;k+=2)box(o+k,-12,.18,12,'#97938a');
+ poly([[o-1,-12],[o+7,-17],[o+46,-17],[o+53,-11.4],[o+32,-12]],'#55565a');
+ box(o+51,-11.6,.7,11.6,'#3c2a25');box(o+32,-12,.7,12,'#3c2a25');box(o+25,-7,3.2,7,'#f1f0ea');box(o+12,-8.4,3,3.4,'#34506a');
+ g.globalAlpha=1}
+function house(a){ if(a<=0)return; g.globalAlpha=a;
+ box(-3.6,-6,7.2,6,'#f4f5f4');poly([[-4.4,-6],[0,-9],[4.4,-6]],'#dfe4e6');box(-1.6,-5.4,3.4,5.4,'#e3e8ea');box(1.2,-3,.3,.8,'#777');
+ box(3.6,-2.6,3.2,.6,'#777b7d');box(6.4,-2.6,.6,1.1,'#777b7d');g.globalAlpha=1}
+
+function draw(){ if(!W)return;
+ // The story, worked out only from the time t
+ var drill=WATER*(t<2?0:seg(2,15.5)), rise=ease(seg(17.5,21.5)), front=WATER*(1-rise);
+ var z=ease(seg(29,33)), deep=ease(seg(33.5,42)), out=t>21.5, hs=ease(seg(25,26.5));
+ var S1=H/92, S2=H/9300, sky=36;
+ S=Math.exp(Math.log(S1)*(1-z)+Math.log(S2)*z);
+ var foc=t<17.5?Math.max(-sky,drill-56):Math.max(-sky,front-46);
+ var topPx=-z*H*.13-(1-z)*0; top0=z>0?(-sky*(1-z)+(topPx/S)*z):foc;
+ X=W*(W<600?.27:.40);
+ g.setTransform(dpr,0,0,dpr,0,0);
+ // Sky
+ var gy=y(0);
+ if(gy>0){var s=g.createLinearGradient(0,0,0,Math.max(1,gy));s.addColorStop(0,'#2f6db0');s.addColorStop(1,'#a9cde6');g.fillStyle=s;g.fillRect(0,0,W,gy);
+  g.save();g.beginPath();g.rect(0,0,W,gy);g.clip();g.globalAlpha=1-z;g.fillStyle='#fff';
+  for(var k=0;k<4;k++){var cx=((k*.31+.12)*W+t*3)%(W+160)-80,cy=gy*(.2+.16*(k%3)),r=12+k*3;[[0,0,1],[1.1,.15,.8],[-1.1,.2,.75],[.4,-.5,.8]].forEach(function(q){g.beginPath();g.ellipse(cx+q[0]*r,cy+q[1]*r,r*q[2]*1.3,r*q[2]*.8,0,0,7);g.fill()})}
+  g.restore();g.globalAlpha=1}
+ // Rock
+ L.forEach(function(l,i){var a=y(l[0]),b=y(l[1]);if(b<-20||a>H+20)return;
+  g.fillStyle=l[2];g.beginPath();g.moveTo(0,b+14);g.lineTo(0,a);
+  var amp=i?Math.min(5,2+S*.4)*(z>.5?.7:1):0;for(var x=0;x<=W+12;x+=12)g.lineTo(x,a+amp*Math.sin(x*.021+i*1.9)+amp*.5*Math.sin(x*.053+i));
+  g.lineTo(W,b+14);g.closePath();g.fill()});
+ if(S>1){ // grains and stones
+  var d0=Math.max(1,Math.floor(top0/2)),d1=(top0+H/S)/2;
+  for(var r=d0;r<d1;r++)for(var n=0;n<W/26;n++){var q=rnd(r*57+n),yy=y(r*2+q*2);if(yy<gy+4)continue;g.fillStyle=q>.5?'rgba(255,235,190,.16)':'rgba(30,14,0,.17)';var sz=1.5+rnd(r+n*9)*3.5*(S/6);g.fillRect((n+rnd(r*3+n*7))*26,yy,sz*1.7,sz)}}
+ // Water held in the sand
+ var wt=y(231),wb=y(260);
+ if(S>.3&&wt<H&&wb>0){g.fillStyle='rgba(35,120,185,.5)';g.fillRect(0,wt,W,wb-wt);
+  for(k=0;k<W/15;k++){var py=wt+rnd(k+5)*(wb-wt),px=(rnd(k+77)*W+Math.sin(t*1.3+k)*5);g.fillStyle='rgba(190,232,255,.75)';g.beginPath();g.arc(px,py,1.6+rnd(k)*2,0,7);g.fill()}}
+ // Grass
+ if(gy>0&&S>1){g.fillStyle='#5f7f35';g.fillRect(0,gy-2,W,Math.max(3,.9*S));g.strokeStyle='#76963f';g.lineWidth=1.4;g.beginPath();for(k=0;k<W;k+=6){g.moveTo(k,gy);g.lineTo(k+Math.sin(t*2+k)*2,gy-4-rnd(k)*7)}g.stroke()}
+ else if(gy>0){g.fillStyle='#5f7f35';g.fillRect(0,gy-2,W,4)}
+ // Hole
+ var hw=Math.max(1.5,1.7*S),bot=y(drill);
+ if(drill>0){g.fillStyle='#241407';g.fillRect(X-hw,gy,hw*2,bot-gy);
+  if(t>17.5){g.fillStyle='#2f8fd0';var fy=y(front);g.fillRect(X-hw,fy,hw*2,bot-fy)}}
+ var up=ease(seg(24,25.2)); // rig leaves, pump stays
+ if(t<25.2&&S>1){ // pipe and bit
+  var spin=t<15.5&&t>2; g.globalAlpha=1-up;
+  g.fillStyle='#9ea3a1';g.fillRect(X-.6*S,y(-31),1.2*S,bot-y(-31)-1.5*S);
+  g.fillStyle='#6d7371';for(k=0;k<drill+31;k+=10){var jy=bot-k*S-3*S;if(jy>-9&&jy<H&&jy>y(-31))g.fillRect(X-.85*S,jy,1.7*S,.9*S)}
+  if(spin){g.fillStyle='rgba(255,255,255,.55)';g.fillRect(X-.6*S+(Math.sin(t*14)+1)*.45*S,Math.max(0,y(-31)),.25*S,bot-Math.max(0,y(-31)))}
+  g.fillStyle='#4a4f50';g.beginPath();g.moveTo(X-1.6*S,bot-2.4*S);g.lineTo(X+1.6*S,bot-2.4*S);g.lineTo(X+1.1*S,bot);g.lineTo(X-1.1*S,bot);g.fill();
+  g.fillStyle='#d8b04a';for(k=0;k<3;k++)g.fillRect(X+(((k*.8+t*(spin?3:0))%2.4)-1.2)*S,bot-.5*S,.5*S,.6*S);
+  if(spin)for(k=0;k<46;k++){ // broken rock travels up the hole
+   var cd=drill-((t*26+k*7.3)%Math.max(8,drill+4)),sy=y(cd);if(cd<0||sy<0||sy>H)continue;g.fillStyle=k%2?'#c98a56':'#a7643c';g.fillRect(X+(k%2?.8:-1.35)*S+rnd(k)*2,sy,.5*S,.5*S)}
+  g.globalAlpha=1}
+ // Pile of cuttings
+ if(S>1&&gy>0&&drill>4){var ph=Math.min(3.2,drill/60);poly([[-13,0],[-9.5,-ph],[-6.5,-ph*.8],[-3,0]],'#a8623a')}
+ if(S>1&&gy>0){barn(hs*(1-z));rig(1-up);
+  if(out){ // water coming out at the surface
+   var a=(1-seg(24.6,25.4));if(a>0){g.globalAlpha=a;for(k=0;k<150;k++){var life=(t*1.25+rnd(k))%1;if(t-21.5<life/1.25)continue;var side=rnd(k+400)*2-1,vx=side*11,vy=13+rnd(k+90)*13,wx=vx*life,wd=-1-(vy*life-26*life*life);if(wd>0)continue;g.fillStyle=k%3?'#58b0e6':'#dff3ff';g.beginPath();g.arc(X+wx*S,y(wd),(.22+rnd(k+7)*.32)*S,0,7);g.fill()}g.globalAlpha=1}
+   var pw=ease(seg(21.8,24.5))*13*(1-hs*.55);g.fillStyle='rgba(66,150,205,.85)';g.beginPath();g.ellipse(X+(hs*8-1)*S,gy+.4*S,pw*S,.9*S,0,0,7);g.fill();
+   house(hs*(1-z));
+   if(hs>.6&&z<.5){g.strokeStyle='#58b0e6';g.lineWidth=.55*S;g.beginPath();g.moveTo(X+6.7*S,y(-1.5));g.lineTo(X+6.7*S,gy+.3*S);g.stroke()}}}
+ // Names of the layers
+ if(S>1&&z<.1)L.slice(0,6).forEach(function(l,i){if(i<1)return;var a=Math.max(y(l[0]),12),b=Math.min(y(l[1]),H);if(b-a<44)return;var ly=(a+b)/2;text(l[3],X+hw+14,ly,{s:15,c:'#fff',bg:'rgba(26,14,0,.6)'})});
+ if(t>=15.5&&t<21&&bot<H+10){var p=(t*1.2)%1;g.strokeStyle='rgba(255,255,255,'+(1-p)+')';g.lineWidth=3;g.beginPath();g.arc(X,bot,8+p*46,0,7);g.stroke()}
+ // Far view: water against oil
+ if(z>.6){var A=(z-.6)/.4;g.globalAlpha=A;var od=WATER+(OIL-WATER)*deep,oy=y(od),lx=X+22;
+  g.fillStyle='#2f8fd0';g.fillRect(X-3,gy,6,Math.max(4,y(WATER)-gy));
+  if(deep>0){g.strokeStyle='#ffd78a';g.lineWidth=3;g.setLineDash([9,6]);g.beginPath();g.moveTo(X,y(WATER));g.lineTo(X,oy);g.stroke();g.setLineDash([]);g.fillStyle='#ffd78a';g.beginPath();g.arc(X,oy,6,0,7);g.fill()}
+  text('Ranch VoVo',X,gy-20,{a:'center',s:15,bg:'rgba(26,14,0,.75)'});
+  text('Our water: 240 ft',lx,y(WATER)+4,{s:15,bg:'#17629a'});
+  if(od>800)text('Shallowest oil or gas: 800 ft',lx,Math.max(y(800),y(WATER)+32)+2,{s:14,bg:'rgba(26,14,0,.75)'});
+  if(od>5280)text('1 mile down',lx,y(5280),{s:14,bg:'rgba(26,14,0,.6)'});
+  if(deep>=1){var q=ease(seg(42,43.5));for(k=0;k<W/7;k++){var ox=rnd(k+31)*W,oy2=y(7500+rnd(k+66)*350);g.fillStyle='rgba(214,150,40,'+(.85*q)+')';g.beginPath();g.arc(ox,oy2,1.5+rnd(k)*2.2,0,7);g.fill()}
+   text('Oil: about 7,500 ft',lx,y(7500)-14,{s:16,bg:'#8B2500'})}
+  g.globalAlpha=1}
+ // True-scale ruler, always showing how far away the oil is
+ if(z<.6){g.globalAlpha=1-z/.6;var rx=W-(W<600?16:26),r0=30,r1=H-30,rh=r1-r0;
+  g.fillStyle='rgba(26,14,0,.82)';g.fillRect(W-(W<600?94:128),0,128,H);g.fillStyle='#6b5232';g.fillRect(rx-5,r0,10,rh);
+  g.fillStyle='#3d9be0';g.fillRect(rx-5,r0,10,rh*drill/OIL);
+  g.fillStyle='#d69628';g.fillRect(rx-9,r1-4,18,8);
+  g.strokeStyle='#fff';g.lineWidth=2;var ry=r0+rh*WATER/OIL;g.beginPath();g.moveTo(rx-11,ry);g.lineTo(rx+9,ry);g.stroke();
+  text('Water',rx-16,ry-1,{a:'right',s:14});text('240 ft',rx-16,ry+17,{a:'right',s:14,c:'#a9d8f7'});
+  text('Oil',rx-16,r1-18,{a:'right',s:14});text('7,500 ft',rx-16,r1,{a:'right',s:14,c:'#ffd078'});
+  text('True',rx-16,H/2-9,{a:'right',s:13,c:'#e6d7ae',w:400});text('scale',rx-16,H/2+9,{a:'right',s:13,c:'#e6d7ae',w:400});
+  g.globalAlpha=1}
+ // Words
+ var n=t<33.5?drill:WATER+(OIL-WATER)*deep;
+ $('dl').textContent=t<15.5?'Drill depth':t<33.5?'Our well':'If we kept going';
+ $('dn').textContent=Math.round(n).toLocaleString('en-US')+' ft';
+ var m=t<2?'March 31, 2026. The rig is in place and ready to start.':
+  t<15.5?'Drilling. The bit turns and breaks the rock, and the pieces travel up and out of the hole.':
+  t<17.5?'Water! 240 feet down, the bit reaches sand full of water.':
+  t<21.5?'The water starts its trip up the hole.':
+  t<25?'Here it comes, out at the surface: 30 gallons every minute.':
+  t<29?'The rig goes home. A pump and a little white well house take over.':
+  t<33.5?'Now let\u2019s zoom out. Our whole well is just that tiny blue mark at the top.':
+  t<42?'How far to the oil? Keep going down\u2026':
+  'Oil: about 7,500 feet down in Montague County. That is 31 times deeper than our water!';
+ if($('say').textContent!==m)$('say').textContent=m;
+ $('bar').value=t}
+
+function label(){$('play').textContent=on?'Pause':t>=END?'Play again':'Play'}
+function step(now){if(!on)return;t=Math.min(END,t+Math.min(.1,(now-last)/1000));last=now;if(t>=END)on=false;draw();label();if(on)requestAnimationFrame(step)}
+function play(){if(on)return;if(t>=END)t=0;on=true;last=performance.now();label();requestAnimationFrame(step)}
+function pause(){on=false;label()}
+$('play').onclick=function(){on?pause():play()};
+document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){on=false;t=+b.dataset.t;draw();play()}});
+$('bar').oninput=function(){pause();t=+this.value;draw();label()};
+addEventListener('resize',size);
+window.wellSim={go:function(v){pause();t=v;draw();label()}};
+size();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play();
+})();
+</script>
+</body>
+</html>
