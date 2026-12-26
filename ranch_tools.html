@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranch Tools · Ranch VoVo</title>
+<meta name="description" content="The tools we use at Ranch VoVo, and the wood stove that comes next.">
+<link rel="icon" type="image/svg+xml" href="brand/logo.svg">
+<meta property="og:title" content="Ranch Tools · Ranch VoVo">
+<meta property="og:description" content="The tools we use at Ranch VoVo, and the wood stove that comes next.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ranchvovo.github.io/ranch_tools.html">
+<meta property="og:image" content="https://ranchvovo.github.io/photos/web/barn_and_well_house.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#8B2500;--gold:#C4862A;--brown:#2C1A08;--bone:#E8D5A3;--dark:#1a0e00;--parch:#F5EDD5;--text:#4a3020}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Open Sans',sans-serif;background:var(--parch);color:var(--text);line-height:1.7}
+a{color:var(--red)}
+nav{background:var(--dark);display:flex;align-items:center;gap:24px;padding:16px 32px}
+nav a{color:#cdbb8e;text-decoration:none;font-size:.88rem}nav a:hover{color:#fff}
+nav a.b{font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem;color:var(--gold);margin-right:auto}
+h1,h2{font-family:'Playfair Display',serif;line-height:1.2}
+header{background:linear-gradient(rgba(26,14,0,.3),rgba(26,14,0,.8)),url(photos/web/tool_tiller.jpg) center/cover;color:var(--parch);padding:150px 32px 60px}
+.w{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(2.3rem,6vw,3.7rem);color:var(--bone);margin-bottom:12px}
+header p{max-width:560px;font-size:1.08rem}
+main{padding:64px 32px 72px}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 32px}
+.tools img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+h2{font-size:1.55rem;color:var(--brown)}.tools h2{margin:16px 0 2px}
+.kind{font-size:.88rem;font-weight:600;color:var(--red)}
+.tools p{max-width:56ch}.tools p+p{margin-top:6px}
+#stove{background:var(--dark);color:#e6d9bb;padding:72px 32px}
+#stove .w{display:grid;grid-template-columns:320px 1fr;gap:60px;align-items:center}
+#stove svg{width:100%;height:auto;background:var(--bone);padding:22px 22px 0}
+#stove h2{font-size:clamp(1.9rem,4.5vw,2.7rem);color:var(--bone);margin-bottom:14px}#stove p{max-width:58ch;margin-bottom:14px}
+footer{background:#120900;color:#cdbb8e;padding:32px;font-size:.88rem}footer a{color:var(--gold)}
+@media(max-width:760px){.tools,#stove .w{grid-template-columns:1fr}#stove .w{gap:30px}#stove svg{max-width:280px}main{padding:44px 18px 52px}#stove{padding:52px 18px}header{padding:110px 18px 44px}nav{padding:14px 18px;gap:18px}footer{padding:28px 18px}}
+</style>
+</head>
+<body>
+<nav><a class="b" href="index.html">Ranch VoVo</a><a href="index.html#news">News</a><a href="ranch_kitchen.html">Kitchen</a></nav>
+<header><div class="w"><h1>The Ranch Tools</h1><p>What we use to clear the land, turn the soil and keep warm.</p></div></header>
+<main><div class="w">
+<!-- NEWEST TOOL FIRST. To add one, copy an <article>. No prices, no serial numbers, nothing about where tools are kept. -->
+<div class="tools">
+<article><img src="photos/web/tool_chainsaw.jpg" alt="Orange and white STIHL chainsaw in its open orange case"><h2>The chainsaw</h2><p class="kind">STIHL MS 250</p><p>New on the ranch. It cuts the mesquite we clear into short pieces, the right size for the wood stove.</p></article>
+<article><img src="photos/web/tool_tractor.jpg" alt="Red Yanmar tractor with a front loader"><h2>The tractor</h2><p class="kind">Yanmar YT347</p><p>46 horsepower and a loader in front. It does the heavy work, and it pulls the next two tools on this page.</p><p><a href="tractor.html">See the specs and service schedule</a></p></article>
+<article><img src="photos/web/tool_rotary_cutter.jpg" alt="Tractor pulling the rotary cutter over red soil"><h2>The rotary cutter</h2><p class="kind">Behind the tractor</p><p>First in line on rough ground. It takes down tall brush and small mesquites.</p></article>
+<article><img src="photos/web/tool_tiller.jpg" alt="Red Bush Hog tiller on dark, freshly turned soil"><h2>The tiller</h2><p class="kind">Bush Hog</p><p>It opens the red clay and brings up the roots, so something new can grow.</p></article>
+</div>
+</div></main>
+<section id="stove"><div class="w"><svg viewBox="0 0 420 460" role="img" aria-label="Drawing of a wood stove with a fire in it, an oven beside the fire, and a pipe going up">
+<g stroke="#2C1A08" stroke-width="5" stroke-linejoin="round">
+<rect x="96" y="6" width="50" height="196" fill="#4a4038"/><path d="M90 70h62M90 134h62" fill="none"/>
+<rect x="26" y="200" width="368" height="24" rx="5" fill="#5a4d43"/>
+<path d="M40 224h340v180H40z" fill="#3a312a"/><path d="M52 404l-8 46h26l12-46zM368 404l8 46h-26l-12-46z" fill="#2C1A08"/>
+<rect x="58" y="244" width="126" height="100" rx="12" fill="#1a0e00"/><rect x="58" y="358" width="126" height="32" rx="5" fill="#4a4038"/>
+<rect x="204" y="244" width="158" height="146" rx="8" fill="#4a4038"/><rect x="222" y="278" width="122" height="78" rx="6" fill="#1a0e00"/></g>
+<path d="M226 262h114" stroke="#C4862A" stroke-width="7" stroke-linecap="round"/><path d="M228 322h110" stroke="#8d7f70" stroke-width="3"/>
+<path d="M248 320c0-26 70-26 70 0z" fill="#d79a4a"/>
+<path d="M84 334c-12-32 14-40 12-66 20 12 22 28 20 38 8-6 10-16 8-26 24 16 34 36 22 54z" fill="#C4862A"/><path d="M102 334c-6-16 8-22 9-34 14 10 22 22 13 34z" fill="#F5D27A"/>
+<rect x="74" y="330" width="94" height="10" rx="5" fill="#8B2500"/></svg>
+<div><h2>Next: a wood stove for the barn</h2>
+<p>Winter gets very cold out here, and the wind has nothing to stop it. So we bought a wood stove, and it will stand in the middle of the shop.</p>
+<p>It has a window to watch the fire, a flat top for the pots and an oven beside the flames. Warm hands, hot coffee, and maybe bread too.</p>
+<p>The mesquite we clear from the land will not go to waste. First it dries, then it keeps us warm.</p></div></div></section>
+<footer><div class="w"><a href="index.html">Back to Ranch VoVo</a></div></footer>
+</body>
+</html>

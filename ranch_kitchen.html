@@ -31,18 +31,22 @@ main{padding:64px 32px 72px}
 .foods h2{font-size:1.55rem;color:var(--brown);margin:16px 0 4px}
 .foods time{font-size:.86rem;font-weight:600;color:var(--red)}
 .foods p{margin-top:6px;max-width:56ch}
+.film{display:grid;grid-template-columns:300px 1fr;gap:44px;align-items:center;margin-bottom:56px}
+.film video{display:block;width:100%;aspect-ratio:9/16;background:#000}
+.film h2{font-size:clamp(1.8rem,4vw,2.5rem);color:var(--brown);margin-bottom:6px}.film time{font-size:.86rem;font-weight:600;color:var(--red)}.film p{margin-top:12px;max-width:52ch;font-size:1.05rem}
 .also{margin-top:56px;background:#fffaf0;padding:32px 34px}
 .also h2{font-size:1.55rem;color:var(--red);margin-bottom:10px}
 .also p{max-width:68ch}.also p+p{margin-top:10px}
 footer{background:var(--dark);color:#cdbb8e;padding:32px;font-size:.88rem}footer a{color:var(--gold)}
-@media(max-width:700px){.foods{grid-template-columns:1fr}main{padding:44px 18px 52px}header{padding:110px 18px 44px}nav{padding:14px 18px;gap:18px}.also{padding:24px 20px}footer{padding:28px 18px}}
+@media(max-width:700px){.film{grid-template-columns:1fr;gap:18px;margin-bottom:44px}.film video{max-width:300px}.foods{grid-template-columns:1fr}main{padding:44px 18px 52px}header{padding:110px 18px 44px}nav{padding:14px 18px;gap:18px}.also{padding:24px 20px}footer{padding:28px 18px}}
 </style>
 </head>
 <body>
-<nav><a class="b" href="index.html">Ranch VoVo</a><a href="index.html#news">News</a><a href="herbs_and_bees.html">Herbs</a></nav>
+<nav><a class="b" href="index.html">Ranch VoVo</a><a href="index.html#news">News</a><a href="ranch_tools.html">Tools</a><a href="herbs_and_bees.html">Herbs</a></nav>
 <header><div class="w"><h1>The Ranch Kitchen</h1><p>What we cook in the barn and on the fire, for family and for friends.</p></div></header>
 <main><div class="w">
 <!-- NEWEST FOOD FIRST. To add one, copy an <article>. No names of family members, no children's faces, no prices. -->
+<article class="film"><video src="photos/web/kitchen_butter.mp4" poster="photos/web/kitchen_butter.jpg" controls playsinline preload="none" aria-label="A hand shakes a jar of cream to make butter, in the barn kitchen with bread on the table and pots on the stove"></video><div><h2>Homemade butter</h2><time datetime="2026-11-26">Thanksgiving 2026</time><p>Put cream in a jar, close it well, and shake. Then shake some more. That is how butter is made here.</p><p>Keep watching for a tour of our Thanksgiving kitchen: the bread, the pots on the stove and the pumpkins on the table.</p></div></article>
 <div class="foods">
 <article><img src="photos/web/kitchen_bread.jpg" alt="A loaf of homemade bread in its pan, on a wooden board on the barn table"><h2>Homemade bread</h2><time datetime="2026-11-26">Thanksgiving 2026</time><p>Made at home, in the barn, on Thanksgiving Day.</p></article>
 <article><img src="photos/web/kitchen_big_pot.jpg" alt="Big pieces of beef cooking in broth in a very large pot"><h2>The big pot</h2><time datetime="2026-11">November 2026</time><p>Beef, cooked slowly for a barn full of friends from Frisco. It was our first party, and it needed our biggest pot.</p></article>
@@ -50,7 +54,6 @@ footer{background:var(--dark);color:#cdbb8e;padding:32px;font-size:.88rem}footer
 <article><img src="photos/web/kitchen_breakfast.jpg" alt="Two round cheese breads and bacon on a plate, beside a red cup"><h2>Breakfast in the tent</h2><time datetime="2026-10">October 2026</time><p>Brazilian cheese bread, <span lang="pt">pão de queijo</span>, with bacon, served on a yellow tray.</p></article>
 </div>
 <div class="also"><h2>Also from this kitchen</h2>
-<p><strong>Homemade butter.</strong> For the homemade bread, of course.</p>
 <p><strong>Sweet banana.</strong> Cooked with sugar. Delicious.</p></div>
 </div></main>
 <footer><div class="w"><a href="index.html">Back to Ranch VoVo</a></div></footer>

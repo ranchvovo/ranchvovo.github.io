@@ -304,6 +304,8 @@
     .news-item .shots { display: grid; grid-template-columns: 1.5fr 1fr; gap: 4px; }
     .news-item .shots img { width: 100%; height: 100%; min-height: 300px; object-fit: cover; display: block; }
     .news-item .txt { padding: 36px 34px; }
+    .news-item .shots.one { grid-template-columns: 1fr !important; }
+    .news-item a { color: var(--bowie-red); }
     .news-item time { color: var(--bowie-red); font-size: 0.85rem; font-weight: 600; }
     .news-item h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; line-height: 1.25; color: var(--leather-brown); margin: 8px 0 14px; }
     .news-item p { color: #4a3020; font-size: 1rem; line-height: 1.75; margin-bottom: 12px; }
@@ -573,6 +575,7 @@
       <li><a href="#news">News</a></li>
       <li><a href="#plan">The Plan</a></li>
       <li><a href="ranch_kitchen.html">Kitchen</a></li>
+      <li><a href="ranch_tools.html">Tools</a></li>
       <li><a href="herbs_and_bees.html">Herbs &amp; Bees</a></li>
       <li><a href="wild_animals.html">Animals</a></li>
       <li><a href="well_simulation.html">Our Well</a></li>
@@ -1148,9 +1151,18 @@
   <!-- ════ RANCH NEWS: newest story first. To add one, copy an <article>. Never write the day we will be at the ranch. ════ -->
   <section id="news">
     <span class="s-label">Ranch News</span>
-    <h2 class="s-heading">What We Are<br>Planting Now</h2>
+    <h2 class="s-heading">What Is New<br>on the Ranch</h2>
     <div class="s-rule center"></div>
-    <p class="intro">Short stories from the red soil: what goes in the ground, what comes up, and what does not.</p>
+    <p class="intro">Short stories from the red soil: what we plant, what we build and what we learn.</p>
+    <article class="news-item">
+      <div class="shots one"><img src="photos/web/tool_chainsaw.jpg" alt="Orange and white STIHL chainsaw in its open orange case" loading="lazy"/></div>
+      <div class="txt">
+        <time datetime="2026-12">December 2026</time>
+        <h3>A chainsaw, and soon a wood stove</h3>
+        <p>Winter gets very cold out here, so we bought a wood stove for the middle of the shop. The new chainsaw will cut our mesquite into pieces that fit it.</p>
+        <p><a href="ranch_tools.html">See all the ranch tools</a></p>
+      </div>
+    </article>
     <article class="news-item">
       <div class="shots">
         <img src="photos/web/garlic_bulbs.jpg" alt="White heads of garlic in a cardboard box, ready to be planted" loading="lazy"/>
