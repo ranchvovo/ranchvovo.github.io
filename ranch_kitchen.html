@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranch Kitchen · Ranch VoVo</title>
+<meta name="description" content="What we cook at Ranch VoVo, in the barn and on the fire.">
+<link rel="icon" type="image/svg+xml" href="brand/logo.svg">
+<meta property="og:title" content="Ranch Kitchen · Ranch VoVo">
+<meta property="og:description" content="What we cook at Ranch VoVo, in the barn and on the fire.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ranchvovo.github.io/ranch_kitchen.html">
+<meta property="og:image" content="https://ranchvovo.github.io/photos/web/barn_and_well_house.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#8B2500;--gold:#C4862A;--brown:#2C1A08;--bone:#E8D5A3;--dark:#1a0e00;--parch:#F5EDD5;--text:#4a3020}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Open Sans',sans-serif;background:var(--parch);color:var(--text);line-height:1.7}
+nav{background:var(--dark);display:flex;align-items:center;gap:24px;padding:16px 32px}
+nav a{color:#cdbb8e;text-decoration:none;font-size:.88rem}nav a:hover{color:#fff}
+nav a.b{font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem;color:var(--gold);margin-right:auto}
+h1,h2{font-family:'Playfair Display',serif;line-height:1.2}
+header{background:linear-gradient(rgba(26,14,0,.35),rgba(26,14,0,.78)),url(photos/web/kitchen_meat_on_fire.jpg) center 55%/cover;color:var(--parch);padding:150px 32px 60px}
+.w{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(2.3rem,6vw,3.7rem);color:var(--bone);margin-bottom:12px}
+header p{max-width:560px;font-size:1.08rem}
+main{padding:64px 32px 72px}
+.foods{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 32px}
+.foods img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.foods h2{font-size:1.55rem;color:var(--brown);margin:16px 0 4px}
+.foods time{font-size:.86rem;font-weight:600;color:var(--red)}
+.foods p{margin-top:6px;max-width:56ch}
+.also{margin-top:56px;background:#fffaf0;padding:32px 34px}
+.also h2{font-size:1.55rem;color:var(--red);margin-bottom:10px}
+.also p{max-width:68ch}.also p+p{margin-top:10px}
+footer{background:var(--dark);color:#cdbb8e;padding:32px;font-size:.88rem}footer a{color:var(--gold)}
+@media(max-width:700px){.foods{grid-template-columns:1fr}main{padding:44px 18px 52px}header{padding:110px 18px 44px}nav{padding:14px 18px;gap:18px}.also{padding:24px 20px}footer{padding:28px 18px}}
+</style>
+</head>
+<body>
+<nav><a class="b" href="index.html">Ranch VoVo</a><a href="index.html#news">News</a><a href="herbs_and_bees.html">Herbs</a></nav>
+<header><div class="w"><h1>The Ranch Kitchen</h1><p>What we cook in the barn and on the fire, for family and for friends.</p></div></header>
+<main><div class="w">
+<!-- NEWEST FOOD FIRST. To add one, copy an <article>. No names of family members, no children's faces, no prices. -->
+<div class="foods">
+<article><img src="photos/web/kitchen_bread.jpg" alt="A loaf of homemade bread in its pan, on a wooden board on the barn table"><h2>Homemade bread</h2><time datetime="2026-11-26">Thanksgiving 2026</time><p>Made at home, in the barn, on Thanksgiving Day.</p></article>
+<article><img src="photos/web/kitchen_big_pot.jpg" alt="Big pieces of beef cooking in broth in a very large pot"><h2>The big pot</h2><time datetime="2026-11">November 2026</time><p>Beef, cooked slowly for a barn full of friends from Frisco. It was our first party, and it needed our biggest pot.</p></article>
+<article><img src="photos/web/kitchen_meat_on_fire.jpg" alt="Meat on long forks over a wood fire ringed with stones, at night"><h2>Meat on the fire</h2><time datetime="2026-10">October 2026</time><p>Stones, wood, long forks and patience. The smallest guest said it was yummy.</p></article>
+<article><img src="photos/web/kitchen_breakfast.jpg" alt="Two round cheese breads and bacon on a plate, beside a red cup"><h2>Breakfast in the tent</h2><time datetime="2026-10">October 2026</time><p>Brazilian cheese bread, <span lang="pt">pão de queijo</span>, with bacon, served on a yellow tray.</p></article>
+</div>
+<div class="also"><h2>Also from this kitchen</h2>
+<p><strong>Homemade butter.</strong> For the homemade bread, of course.</p>
+<p><strong>Sweet banana.</strong> Cooked with sugar. Delicious.</p></div>
+</div></main>
+<footer><div class="w"><a href="index.html">Back to Ranch VoVo</a></div></footer>
+</body>
+</html>
