@@ -63,7 +63,8 @@ footer{background:var(--dark);color:#cdbb8e;padding:36px 32px;font-size:.88rem}f
 <div class="depth"><span id="dl">Drill depth</span><b id="dn">0 ft</b></div>
 </div>
 <p class="say" id="say" aria-live="polite"></p>
-<div class="ctl"><button id="play" type="button">Play</button><button type="button" data-t="0">Start drilling</button><button type="button" data-t="15.5">Meet the water</button><button type="button" data-t="29">Go to the oil</button></div>
+<div class="ctl"><button id="play" type="button">Play</button><button type="button" data-t="0">Start drilling</button><button type="button" data-t="15.5">Meet the water</button><button type="button" data-t="29">Go to the oil</button><button id="snd" type="button" aria-pressed="false">Turn sound on</button></div>
+<audio id="rig" src="music/well_rig.mp3" preload="none"></audio>
 <input id="bar" type="range" min="0" max="46" step="0.05" value="0" aria-label="Move through the simulation">
 </div></div>
 
@@ -75,8 +76,8 @@ footer{background:var(--dark);color:#cdbb8e;padding:36px 32px;font-size:.88rem}f
 <tr><td>The shallowest oil and gas in Montague County</td><td>about 800 ft</td></tr>
 <tr><td>The Barnett Shale, an oil layer under the county</td><td>about 7,500 ft</td></tr></table>
 <p>The oil depths are for Montague County, not for our land. We have not tested for oil here. Water is the treasure we were looking for!</p>
-<p class="src">The rock layers are drawn to explain the idea and were not measured at our well. The hole is drawn wider than it really is. Sources for the oil depths: <a href="https://www.twdb.texas.gov/publications/reports/numbered_reports/doc/R58/R58.pdf" target="_blank" rel="noopener">Texas Water Development Board, Report 58</a> (1967) and <a href="https://www.oilandgasinvestor.com/first-60-planned-barnett-shale-wells-producing-eog-1035841" target="_blank" rel="noopener">Oil and Gas Investor</a>, on a county well that reached the Barnett at 7,465 feet.</p></div>
-<figure><video src="photos/web/well_drilling.mp4" poster="photos/web/well_drilling.jpg" controls muted playsinline preload="none" aria-label="Water coming up as the well is drilled"></video><figcaption>The real moment: water coming up on March 31, 2026.</figcaption></figure>
+<p class="src">The rock layers are drawn to explain the idea and were not measured at our well. The hole is drawn wider than it really is. The engine sound is the real rig at our well, and the computer makes the other sounds. Sources for the oil depths: <a href="https://www.twdb.texas.gov/publications/reports/numbered_reports/doc/R58/R58.pdf" target="_blank" rel="noopener">Texas Water Development Board, Report 58</a> (1967) and <a href="https://www.oilandgasinvestor.com/first-60-planned-barnett-shale-wells-producing-eog-1035841" target="_blank" rel="noopener">Oil and Gas Investor</a>, on a county well that reached the Barnett at 7,465 feet.</p></div>
+<figure><video src="photos/web/well_drilling.mp4" poster="photos/web/well_drilling.jpg" controls playsinline preload="none" aria-label="Water coming up as the well is drilled"></video><figcaption>The real moment: water coming up on March 31, 2026.</figcaption></figure>
 </div></section>
 <footer><div class="w"><a href="index.html">Back to Ranch VoVo</a></div></footer>
 
@@ -215,15 +216,55 @@ function draw(){ if(!W)return;
  if($('say').textContent!==m)$('say').textContent=m;
  $('bar').value=t}
 
+// Sound: starts only after a tap. The engine is a recording of our own rig, the rest is made here.
+var ac=null,want=true,N={},prev=0,bub=0;
+function tone(f,at,len,v,type,f2){var o=ac.createOscillator(),e=ac.createGain(),b=ac.currentTime+at;o.type=type||'sine';o.frequency.setValueAtTime(f,b);if(f2)o.frequency.exponentialRampToValueAtTime(f2,b+len);
+ e.gain.setValueAtTime(.0001,b);e.gain.exponentialRampToValueAtTime(v,b+Math.min(.02,len/4));e.gain.exponentialRampToValueAtTime(.0001,b+len);o.connect(e);e.connect(N.out);o.start(b);o.stop(b+len+.05)}
+function hiss(type,f,q){var n=ac.createBufferSource(),b=ac.createBiquadFilter(),e=ac.createGain();n.buffer=N.noise;n.loop=true;b.type=type;b.frequency.value=f;b.Q.value=q;e.gain.value=0;n.connect(b);b.connect(e);e.connect(N.out);n.start(0,Math.random()*2);return{f:b.frequency,g:e.gain}}
+function audio(){
+ if(ac){if(ac.state!=='running')ac.resume();return}
+ var A=window.AudioContext||window.webkitAudioContext;if(!A){want=false;return}
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ ac=new A();ac.resume();
+ N.master=ac.createGain();N.master.gain.value=0;var k=ac.createDynamicsCompressor();N.out=ac.createGain();N.out.connect(k);k.connect(N.master);N.master.connect(ac.destination);
+ N.noise=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate);var x=N.noise.getChannelData(0);for(var i=0;i<x.length;i++)x[i]=Math.random()*2-1;
+ N.grind=hiss('bandpass',900,1.2);N.water=hiss('bandpass',500,.8);N.splash=hiss('highpass',1900,.5);N.wind=hiss('lowpass',300,.7);
+ N.rig=ac.createGain();N.rig.gain.value=0;N.rig.connect(N.out);
+ var d=ac.createOscillator();N.dg=ac.createGain();N.dg.gain.value=0;d.type='triangle';N.df=d.frequency;d.connect(N.dg);N.dg.connect(N.out);d.start();
+ fetch($('rig').src).then(function(q){if(!q.ok)throw 0;return q.arrayBuffer()}).then(function(b){return new Promise(function(y,n){ac.decodeAudioData(b,y,n)})}).then(function(b){
+  var q=ac.createBufferSource();q.buffer=b;q.loop=true;q.loopStart=1;q.loopEnd=11;q.connect(N.rig);q.start(0,1);N.rate=q.playbackRate;N.real=true}).catch(function(){});
+}
+function mix(){ // called for every picture, so the sound always matches the time t
+ if(!ac)return;var w=ac.currentTime,go=want&&(on||t>=END);
+ function to(p,v,s){p.setTargetAtTime(v,w,s||.08)}
+ to(N.master.gain,go?.9:0,go?.05:.04);if(!go){prev=t;return}
+ var dr=t>=2&&t<15.5;
+ to(N.rig.gain,t<2?.3:dr?.75:t<17.5?.35:t<24?.3:.3*(1-seg(24,25.2)));if(N.rate)to(N.rate,dr?1:.82,.25);
+ to(N.grind.g,dr?.10+.09*Math.sin(t*38)+.05*Math.sin(t*61):0,.015);to(N.grind.f,1100-seg(2,15.5)*500);
+ to(N.water.g,t>=17.5&&t<21.7?.22:0);to(N.water.f,350+1300*seg(17.5,21.5));
+ to(N.splash.g,t>=15.5&&t<16.2?.18:t>=21.4&&t<25.4?.24*(1-seg(24.4,25.4))+.02:t>=25.4&&t<29.5?.022:0);
+ to(N.wind.g,t>=29&&t<33.5?.55*Math.sin(Math.PI*seg(29,33.5)):t>=33.5&&t<42?.12:0);to(N.wind.f,900-700*seg(29,33.5));
+ to(N.dg.gain,t>=33.5&&t<42?.15:0);to(N.df,150-95*seg(33.5,42));
+ function at(x){return prev<x&&t>=x&&t-prev<.5}
+ if(at(15.5))[392,523,659,784].forEach(function(q,i){tone(q,i*.13,.7,.22)});
+ if(at(21.5))[523,784].forEach(function(q,i){tone(q,i*.1,.6,.16)});
+ if(t>=16&&t<21.7&&t>bub+.13||t<bub){bub=t;if(t>=16&&t<21.7){var q=280+Math.random()*500;tone(q,0,.09,.12,'sine',q*1.8)}}
+ if(t>=33.5&&t<42){var a=Math.floor((WATER+(OIL-WATER)*ease((prev-33.5)/8.5>0?(prev-33.5)/8.5:0))/500),b=Math.floor((WATER+(OIL-WATER)*ease((t-33.5)/8.5))/500);if(b>a&&prev>=33.4)tone(620-b*26,0,.16,.16)}
+ if(at(42)){[65,98,131,196].forEach(function(q){tone(q,0,3.2,.26)});tone(392,.15,1.6,.1);tone(523,.35,1.8,.1)}
+ prev=t}
+function sl(){var y=!!ac&&want;$('snd').textContent=y?'Turn sound off':'Turn sound on';$('snd').setAttribute('aria-pressed',y)}
+$('snd').onclick=function(){if(ac&&want)want=false;else{want=true;audio();if(!on)play()}prev=t;mix();sl()};
+
 function label(){$('play').textContent=on?'Pause':t>=END?'Play again':'Play'}
-function step(now){if(!on)return;t=Math.min(END,t+Math.min(.1,(now-last)/1000));last=now;if(t>=END)on=false;draw();label();if(on)requestAnimationFrame(step)}
+function step(now){if(!on)return;t=Math.min(END,t+Math.min(.1,(now-last)/1000));last=now;if(t>=END)on=false;draw();mix();label();if(on)requestAnimationFrame(step)}
 function play(){if(on)return;if(t>=END)t=0;on=true;last=performance.now();label();requestAnimationFrame(step)}
-function pause(){on=false;label()}
-$('play').onclick=function(){on?pause():play()};
-document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){on=false;t=+b.dataset.t;draw();play()}});
+function pause(){on=false;mix();label()}
+$('play').onclick=function(){if(on)pause();else{if(want)audio();play();sl()}};
+document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){on=false;t=+b.dataset.t;prev=t-.01;draw();if(want)audio();play();sl()}});
 $('bar').oninput=function(){pause();t=+this.value;draw();label()};
+document.addEventListener('visibilitychange',function(){if(document.hidden&&on&&ac&&want)pause()});
 addEventListener('resize',size);
-window.wellSim={go:function(v){pause();t=v;draw();label()}};
+window.wellSim={tap:function(){var a=ac.createAnalyser();a.fftSize=2048;N.master.connect(a);var d=new Float32Array(2048);return function(){a.getFloatTimeDomainData(d);var m=0;for(var i=0;i<2048;i++)m+=d[i]*d[i];return Math.sqrt(m/2048)}},real:function(){return !!N.real},go:function(v){pause();t=v;draw();label()}};
 size();
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play();
 })();
