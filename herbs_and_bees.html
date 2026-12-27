@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Herbs and Bees · Ranch VoVo</title>
 <meta name="description" content="Our plan for herbs and bees at Ranch VoVo in North Texas.">
@@ -13,7 +14,7 @@
 <meta property="og:image" content="https://ranchvovo.github.io/photos/web/barn_and_well_house.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="lib/leaflet.css">
 <style>
 :root{--red:#8B2500;--gold:#C4862A;--brown:#2C1A08;--bone:#E8D5A3;--green:#3f5426;--dark:#1a0e00;--parch:#F5EDD5;--text:#4a3020}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -79,7 +80,7 @@ summary::after{content:"+";font-size:1.35rem;line-height:1;color:var(--red)}deta
 <h3 class="g">Before the first sale</h3><ul class="how"><li>Dried herbs and dry tea can be made at home and sold under the <a href="https://www.dshs.texas.gov/retail-food-establishments/permits-retail-food-establishments/texas-cottage-food-production" target="_blank" rel="noopener">Texas cottage food rules</a>, up to $150,000 a year, with the required label.</li><li>Selling live plants needs a <a href="https://texasagriculture.gov/Regulatory-Programs/Plant-Quality/Nursery-Floral" target="_blank" rel="noopener">Nursery Floral license</a> from the Texas Department of Agriculture.</li><li>Never write that an herb treats or cures an illness. <a href="https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/structurefunction-claims" target="_blank" rel="noopener">The FDA allows only drugs to say that</a>.</li></ul>
 <p class="src">Dates and rules checked December 23, 2026. Call before you drive.</p></div></section>
 <footer><div class="w"><a href="index.html">Back to Ranch VoVo</a> · Herb photos from Wikimedia Commons under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">3.0</a> and <a href="https://creativecommons.org/licenses/by-sa/2.5/" target="_blank" rel="noopener">2.5</a></div></footer>
-<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="lib/leaflet.js"></script>
 <script>
 (function(){
 var el=document.getElementById('map');

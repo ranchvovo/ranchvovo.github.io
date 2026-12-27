@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ranch VoVo — 3D Barn Views · Tract 27 | Bowie, TX</title>
 <meta name="description" content="Turn the Ranch VoVo barn around in 3D.">
@@ -94,7 +95,7 @@
       <canvas id="c1" width="560" height="400"></canvas>
       <table class="spec-table">
         <tr class="enc-row"><td>Enclosed Shop (30×40)</td><td>1,200 sq ft — entry door on the front · 12' overhead door on the covered side · 4 windows, one per wall</td></tr>
-        <tr class="open-row"><td>Open Side Cover (15×40)</td><td>600 sq ft — right (east) side · tractor parking · posts only</td></tr>
+        <tr class="open-row"><td>Open Side Cover (15×40)</td><td>600 sq ft — right (east) side · covered work area · posts only</td></tr>
         <tr class="open-row"><td>Covered Front (45×20)</td><td>900 sq ft — full-width open covered entry</td></tr>
         <tr><td>Total Footprint</td><td>45' × 60' — one piece · single ridge</td></tr>
         <tr><td>Wall Height</td><td>12 ft</td></tr>
@@ -106,7 +107,7 @@
 
   <a class="nav-link" href="barn_floor_plan.html">← Floor Plan (45×60, one roof)</a>
 
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="lib/three.min.js"></script>
   <script>
   (function () {
     'use strict';
