@@ -58,29 +58,28 @@
       font-size: 1rem; font-weight: 700;
       color: var(--prairie-gold); letter-spacing: 2px;
     }
-    .nav-links { display: flex; gap: 28px; list-style: none; }
-    .nav-links a {
-      color: var(--bone-white); text-decoration: none;
-      font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase;
-      opacity: 0.75; transition: opacity 0.2s, color 0.2s;
-    }
-    .nav-links a:hover { opacity: 1; color: var(--prairie-gold); }
-
     .nav-toggle {
-      display: none; background: none; color: var(--bone-white);
+      background: none; color: var(--bone-white);
       border: 1px solid var(--prairie-gold); min-height: 44px; padding: 0 18px;
       font: 600 0.9rem 'Open Sans', sans-serif; cursor: pointer;
     }
-    @media (max-width: 1599px) {
-      .nav-toggle { display: block; }
-      .nav-links {
-        display: none; position: absolute; top: 62px; left: 0; right: 0;
-        flex-direction: column; gap: 0; padding: 8px 0 16px;
-        max-height: calc(100vh - 62px); overflow-y: auto;
-        background: var(--dark-bg); border-bottom: 1px solid var(--prairie-gold);
-      }
-      .nav-links.open { display: flex; }
-      .nav-links a { display: block; padding: 13px 24px; font-size: 0.95rem; opacity: 1; }
+    .nav-links {
+      display: none; position: absolute; top: 62px; left: 0; right: 0; padding: 30px 40px 34px;
+      max-height: calc(100vh - 62px); max-height: calc(100dvh - 62px); overflow-y: auto;
+      background: var(--dark-bg); border-bottom: 1px solid var(--prairie-gold);
+    }
+    .nav-links.open { display: block; }
+    .nav-groups { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px 32px; max-width: 1100px; margin: 0 auto; }
+    .nav-groups p { font: 700 1.1rem 'Playfair Display', serif; color: var(--prairie-gold); margin-bottom: 6px; }
+    .nav-groups ul { list-style: none; }
+    .nav-links a { color: var(--bone-white); text-decoration: none; font-size: 1rem; }
+    .nav-groups a { display: block; padding: 9px 0; }
+    .nav-links a:hover { color: var(--prairie-gold); }
+    .nav-links .nav-ask { display: block; max-width: 1100px; margin: 26px auto 0; padding: 14px; text-align: center; font-weight: 600; background: var(--bowie-red); color: #fff; }
+    .nav-links .nav-ask:hover { background: #6e1d00; color: #fff; }
+    @media (max-width: 760px) {
+      .nav-links { padding: 20px 22px 24px; }
+      .nav-groups { grid-template-columns: 1fr 1fr; gap: 20px 24px; }
     }
 
     /* ── HERO ── */
@@ -564,27 +563,15 @@
       <span class="nav-brand-text">Ranch VoVo</span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-    <ul class="nav-links" id="menu">
-      <li><a href="#about">The Ranch</a></li>
-      <li><a href="#land">The Land</a></li>
-      <li><a href="#values">Values</a></li>
-      <li><a href="#build">The Build</a></li>
-      <li><a href="#construction">Progress</a></li>
-      <li><a href="#play">Play</a></li>
-      <li><a href="#videos">Videos</a></li>
-      <li><a href="#news">News</a></li>
-      <li><a href="#plan">The Plan</a></li>
-      <li><a href="ranch_kitchen.html">Kitchen</a></li>
-      <li><a href="ranch_tools.html">Tools</a></li>
-      <li><a href="herbs_and_bees.html">Herbs &amp; Bees</a></li>
-      <li><a href="wild_animals.html">Animals</a></li>
-      <li><a href="ask_captain_beak.html">Ask Captain Beak</a></li>
-      <li><a href="well_simulation.html">Our Well</a></li>
-      <li><a href="tractor.html">Tractor</a></li>
-      <li><a href="fire_and_links.html">Fire &amp; Links</a></li>
-      <li><a href="barn_floor_plan.html">Floor Plan</a></li>
-      <li><a href="barn_3d.html">3D Model</a></li>
-    </ul>
+    <div class="nav-links" id="menu">
+      <div class="nav-groups">
+        <div><p>The Ranch</p><ul><li><a href="#about">Our Story</a></li><li><a href="#land">The Land</a></li><li><a href="#values">Values</a></li><li><a href="#news">News</a></li><li><a href="#videos">Videos</a></li></ul></div>
+        <div><p>The Barn</p><ul><li><a href="#construction">Building Photos</a></li><li><a href="#build">Barn Details</a></li><li><a href="barn_floor_plan.html">Floor Plan</a></li><li><a href="barn_3d.html">3D Model</a></li></ul></div>
+        <div><p>Ranch Life</p><ul><li><a href="wild_animals.html">Animals</a></li><li><a href="ranch_kitchen.html">Kitchen</a></li><li><a href="#play">Play</a></li></ul></div>
+        <div><p>Ranch Work</p><ul><li><a href="#plan">The Plan</a></li><li><a href="well_simulation.html">Our Well</a></li><li><a href="tractor.html">Tractor</a></li><li><a href="ranch_tools.html">Tools</a></li><li><a href="herbs_and_bees.html">Herbs &amp; Bees</a></li><li><a href="fire_and_links.html">Fire &amp; Links</a></li></ul></div>
+      </div>
+      <a class="nav-ask" href="ask_captain_beak.html">Ask Captain Beak</a>
+    </div>
   </nav>
 
   <!-- ════ HERO ════ -->
